@@ -1,18 +1,22 @@
 /* ==========================================================================
-   SISTEMA VISUAL MINIMALISTA · CALENDARIO DE ADVIENTO (#700100 + #F3E2C6)
-   Coherente con la estética limpia de las tarjetas de regalo
+   SISTEMA VISUAL · CALENDARIO DE ADVIENTO (#700100 + #F3E2C6)
+   Tipografía principal: Fredoka | Detalles y etiquetas: Space Mono
    ========================================================================== */
 :root {
   --crimson: #700100;
-  --crimson-hover: #7E0504;
+  --crimson-hover: #7D0403;
   --cream: #F3E2C6;
   --cream-hover: #EBD4AF;
-  --cream-muted: rgba(243, 226, 198, 0.72);
-  --cream-line: rgba(243, 226, 198, 0.85);
-  --cream-subtle: rgba(243, 226, 198, 0.35);
+  --cream-muted: rgba(243, 226, 198, 0.78);
+  --cream-line: rgba(243, 226, 198, 0.88);
+  --cream-subtle: rgba(243, 226, 198, 0.36);
 
+  --font-main: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Curvas suaves y progresivas */
+  --ease-door: cubic-bezier(0.25, 1, 0.35, 1);
+  --ease-modal: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -28,19 +32,54 @@ body {
   min-height: 100%;
   background-color: var(--crimson);
   color: var(--cream);
-  font-family: var(--font-mono);
+  font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   NIEVE CONTINUA SUTIL EN EL FONDO
+   ========================================================================== */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background-color: var(--cream);
+  will-change: transform;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--sway, 12px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 12px) * -0.5), 104vh, 0);
+  }
 }
 
 /* ==========================================================================
    DISPOSICIÓN PRINCIPAL Y ENCABEZADO
    ========================================================================== */
 .stage {
+  position: relative;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 36px 20px;
+  padding: 32px 20px 28px;
 }
 
 .calendar-container {
@@ -53,35 +92,38 @@ body {
 
 .calendar-header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
-.brand-spiral {
-  width: 38px;
-  height: 38px;
+.brand-logo {
+  width: 92px;
+  height: auto;
   object-fit: contain;
   display: block;
-  margin: 0 auto 14px;
+  margin: 0 auto 10px;
 }
 
 .calendar-title {
   margin: 0 0 6px;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font-main);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--cream);
 }
 
 .calendar-subtitle {
   margin: 0;
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   color: var(--cream-muted);
 }
 
 /* ==========================================================================
-   CASITA DE ADVIENTO (ARQUITECTURA MONOLINEA LIMPIA)
+   CASITA DE ADVIENTO + MASCOTA
    ========================================================================== */
 .advent-house {
+  position: relative;
   width: 100%;
   max-width: 340px;
 }
@@ -114,8 +156,22 @@ body {
   margin: 18px 0;
 }
 
+/* Mascota ubicada en la esquina inferior izquierda de la casita */
+.house-mascot {
+  position: absolute;
+  left: -3.5%;
+  bottom: 2px;
+  width: 31%;
+  max-width: 106px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 4;
+  user-select: none;
+}
+
 /* ==========================================================================
-   VENTANAS (DÍAS 1 AL 4)
+   VENTANAS (DÍAS 1 AL 4) · ANIMACIÓN FLUIDA Y PROGRESIVA
    ========================================================================== */
 .house-window {
   appearance: none;
@@ -128,7 +184,7 @@ body {
   flex-direction: column;
   align-items: center;
   color: var(--cream);
-  transition: transform 0.25s var(--ease-smooth);
+  transition: transform 0.35s var(--ease-door);
 }
 
 .house-window:hover {
@@ -149,6 +205,7 @@ body {
   border: 1.4px solid var(--cream-line);
   border-bottom: none;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transition: background-color 0.35s ease;
 }
 
 .window-box {
@@ -160,26 +217,44 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  perspective: 480px;
+  perspective: 620px;
 }
 
+/* Resplandor interior que se enciende progresivamente al abrir */
 .window-glow {
   position: absolute;
   inset: 0;
-  background-color: var(--cream);
+  background: radial-gradient(circle at 50% 45%, #FAF0DF 0%, var(--cream) 72%, #DFC69E 100%);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.75s ease 0.08s;
   z-index: 1;
 }
 
+/* Destello interior sutil al abrirse */
+.interior-spark {
+  position: relative;
+  z-index: 2;
+  color: var(--crimson);
+  font-size: 0.95rem;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.55s ease 0.25s, transform 0.65s var(--ease-door) 0.25s;
+}
+
+/* Hojas de ventana con giro progresivo 3D */
 .window-pane {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 50%;
   background-color: var(--crimson);
-  z-index: 2;
-  transition: transform 0.55s var(--ease-smooth), background-color 0.25s ease;
+  z-index: 3;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition:
+    transform 0.9s var(--ease-door),
+    background-color 0.35s ease,
+    box-shadow 0.6s ease;
 }
 
 .pane-left {
@@ -194,39 +269,52 @@ body {
   border-left: 0.75px solid var(--cream-subtle);
 }
 
-.house-window:hover .window-pane {
+.house-window:hover .window-pane,
+.house-window:hover .window-arch {
   background-color: var(--crimson-hover);
 }
 
 .day-label {
   position: relative;
-  z-index: 3;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 700;
+  z-index: 4;
+  font-family: var(--font-main);
+  font-size: 1.12rem;
+  font-weight: 600;
   color: var(--cream);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.4s ease,
+    transform 0.45s var(--ease-door),
+    color 0.4s ease;
 }
 
-/* Estado abierto de ventana */
+/* Estado abriendo / abierto de ventana */
 .house-window.is-opening .pane-left,
 .house-window.is-opened .pane-left {
-  transform: rotateY(-110deg);
+  transform: rotateY(-116deg);
+  box-shadow: 4px 0 12px rgba(35, 0, 0, 0.35);
 }
 
 .house-window.is-opening .pane-right,
 .house-window.is-opened .pane-right {
-  transform: rotateY(110deg);
+  transform: rotateY(116deg);
+  box-shadow: -4px 0 12px rgba(35, 0, 0, 0.35);
 }
 
 .house-window.is-opening .window-glow,
 .house-window.is-opened .window-glow {
-  opacity: 0.92;
+  opacity: 0.96;
+}
+
+.house-window.is-opening .interior-spark,
+.house-window.is-opened .interior-spark {
+  opacity: 0.9;
+  transform: scale(1);
 }
 
 .house-window.is-opening .day-label,
 .house-window.is-opened .day-label {
-  color: var(--crimson);
+  opacity: 0;
+  transform: scale(0.75);
 }
 
 /* ==========================================================================
@@ -248,7 +336,7 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--cream);
-  transition: transform 0.25s var(--ease-smooth);
+  transition: transform 0.35s var(--ease-door);
 }
 
 .house-door:hover {
@@ -278,7 +366,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  perspective: 520px;
+  perspective: 660px;
 }
 
 .door-leaf {
@@ -287,9 +375,14 @@ body {
   bottom: 0;
   width: 50%;
   background-color: var(--crimson);
-  z-index: 2;
+  z-index: 3;
   padding: 6px 5px;
-  transition: transform 0.6s var(--ease-smooth), background-color 0.25s ease;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition:
+    transform 0.95s var(--ease-door),
+    background-color 0.35s ease,
+    box-shadow 0.6s ease;
 }
 
 .leaf-left {
@@ -315,70 +408,103 @@ body {
   background-color: var(--crimson-hover);
 }
 
-/* Distintivo píldora crema para diferenciar la puerta (Día 5) */
+/* Medallón crema con número 5 en Fredoka */
 .door-badge {
   position: relative;
-  z-index: 3;
-  width: 30px;
-  height: 30px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
   border-radius: 999px;
   background-color: var(--cream);
   color: var(--crimson);
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-family: var(--font-main);
+  font-size: 1.02rem;
   font-weight: 700;
   display: grid;
   place-items: center;
-  transition: transform 0.25s ease;
+  transition: opacity 0.4s ease, transform 0.45s var(--ease-door);
 }
 
 .house-door.is-opening .leaf-left,
 .house-door.is-opened .leaf-left {
-  transform: rotateY(-112deg);
+  transform: rotateY(-118deg);
+  box-shadow: 5px 0 14px rgba(35, 0, 0, 0.38);
 }
 
 .house-door.is-opening .leaf-right,
 .house-door.is-opened .leaf-right {
-  transform: rotateY(112deg);
+  transform: rotateY(118deg);
+  box-shadow: -5px 0 14px rgba(35, 0, 0, 0.38);
 }
 
 .house-door.is-opening .window-glow,
 .house-door.is-opened .window-glow {
+  opacity: 0.98;
+}
+
+.house-door.is-opening .interior-spark,
+.house-door.is-opened .interior-spark {
   opacity: 0.95;
+  transform: scale(1.1);
+}
+
+.house-door.is-opening .door-badge,
+.house-door.is-opened .door-badge {
+  opacity: 0;
+  transform: scale(0.72);
 }
 
 /* ==========================================================================
-   PIE DISCRETO DE PROGRESO
+   PIE DE PÁGINA: PROGRESO, REINICIAR Y CRÉDITOS
    ========================================================================== */
 .calendar-footer {
   margin-top: 22px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 16px;
-  font-size: 0.74rem;
-  color: var(--cream-muted);
 }
 
-.text-action-btn {
-  appearance: none;
-  background: none;
-  border: none;
-  padding: 2px 4px;
+.footer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--cream-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
 }
 
-.text-action-btn:hover {
+.reset-outline-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--cream-line);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   color: var(--cream);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.reset-outline-btn:hover {
+  background-color: var(--cream);
+  color: var(--crimson);
+}
+
+.studio-credits {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  opacity: 0.92;
 }
 
 /* ==========================================================================
-   TARJETA DE REGALO MODAL (ADAPTADA DE LA IMAGEN DE REFERENCIA)
+   TARJETA DE REGALO MODAL
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
@@ -390,7 +516,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  animation: fadeIn 0.22s ease;
+  animation: fadeIn 0.32s ease;
 }
 
 .modal-backdrop[hidden] {
@@ -414,24 +540,31 @@ body {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
-  animation: cardAppear 0.32s var(--ease-smooth);
+  animation: cardAppear 0.45s var(--ease-modal);
 }
 
 @keyframes cardAppear {
-  from { opacity: 0; transform: translateY(12px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-/* Fila superior: "Día 1 | Título del regalito" y "X" */
+/* Fila superior en Space Mono */
 .gift-modal-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  font-family: var(--font-mono);
 }
 
 .gift-modal-kicker {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.4;
   color: var(--cream);
 }
@@ -454,7 +587,7 @@ body {
   opacity: 1;
 }
 
-/* Cuerpo central con espiral, título en negrita y párrafo centrado */
+/* Cuerpo centrado */
 .gift-modal-body {
   display: flex;
   flex-direction: column;
@@ -468,21 +601,23 @@ body {
   width: 42px;
   height: 42px;
   object-fit: contain;
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 
 .gift-modal-title {
   margin: 0 0 14px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.4;
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--cream);
 }
 
 .gift-modal-text {
   margin: 0;
-  max-width: 30ch;
-  font-size: 0.84rem;
+  max-width: 31ch;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
   line-height: 1.65;
   color: var(--cream);
 }
@@ -491,6 +626,7 @@ body {
 .gift-modal-slot {
   width: 100%;
   margin-top: 20px;
+  font-family: var(--font-mono);
 }
 
 .gift-modal-slot:empty {
@@ -504,7 +640,7 @@ body {
   padding: 8px 14px;
   border: 1px dashed var(--cream-line);
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .minimal-coupon strong {
@@ -538,7 +674,7 @@ body {
   border: 1px solid var(--cream-subtle);
 }
 
-/* Botón inferior píldora crema ("Volver a la casita") */
+/* Botón inferior píldora crema en Fredoka */
 .gift-modal-bottom {
   width: 100%;
 }
@@ -550,12 +686,12 @@ body {
   color: var(--crimson);
   border: none;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  font-weight: 400;
+  font-family: var(--font-main);
+  font-size: 0.96rem;
+  font-weight: 500;
   padding: 13px 20px;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 .pill-return-btn:hover {
@@ -589,6 +725,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .snow-layer {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

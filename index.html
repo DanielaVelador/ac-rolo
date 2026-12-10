@@ -3,39 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendario de Adviento · 5 Días</title>
+  <title>Calendario de Adviento · Roló</title>
 
-  <!-- Tipografía monoespaciada limpia y editorial -->
+  <!-- Tipografías: Fredoka (principal) y Space Mono (detalles y etiquetas) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Capa de nieve continua sutil en el fondo (sin interferir con clics) -->
+  <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
+
   <main class="stage">
     <section class="calendar-container" aria-label="Calendario de Adviento de 5 días">
 
-      <!-- Encabezado minimalista con el espiral original -->
+      <!-- Encabezado con logo.png + Fredoka + subtítulo en Space Mono -->
       <header class="calendar-header">
         <img
-          src="public/espiral.png"
-          alt="Logotipo espiral"
-          class="brand-spiral"
+          src="public/logo.png"
+          alt="Roló"
+          class="brand-logo"
         />
         <h1 class="calendar-title">Calendario de Adviento</h1>
         <p class="calendar-subtitle">5 días · 5 sorpresas</p>
       </header>
 
       <!-- ===============================================================
-           CASITA NAVIDEÑA MINIMALISTA (4 VENTANAS + 1 PUERTA PRINCIPAL)
+           CASITA NAVIDEÑA (4 VENTANAS + 1 PUERTA + MASCOTA)
            =============================================================== -->
       <div class="advent-house">
 
-        <!-- 1. Hastial / techo monolinea con moño minimalista -->
+        <!-- 1. Hastial / techo monolinea -->
         <svg
           class="house-roof"
           viewBox="0 0 340 124"
@@ -86,7 +89,7 @@
             stroke-linecap="round"
           />
 
-          <!-- Remates laterales limpios -->
+          <!-- Remates laterales -->
           <circle cx="52" cy="95" r="6" stroke="#F3E2C6" stroke-width="1.4" />
           <line x1="40" y1="102" x2="64" y2="102" stroke="#F3E2C6" stroke-width="1.4" stroke-linecap="round" />
 
@@ -96,7 +99,7 @@
           <!-- Óculo circular central -->
           <circle cx="170" cy="68" r="14" stroke="#F3E2C6" stroke-width="1.4" />
 
-          <!-- Cornisa que conecta techo y fachada -->
+          <!-- Cornisa principal -->
           <line x1="28" y1="110" x2="312" y2="110" stroke="#F3E2C6" stroke-width="1.4" stroke-linecap="round" />
           <line x1="34" y1="110" x2="34" y2="124" stroke="#F3E2C6" stroke-width="1.4" />
           <line x1="306" y1="110" x2="306" y2="124" stroke="#F3E2C6" stroke-width="1.4" />
@@ -110,6 +113,7 @@
               <span class="window-arch" aria-hidden="true"></span>
               <span class="window-box">
                 <span class="window-glow" aria-hidden="true"></span>
+                <span class="interior-spark" aria-hidden="true">✦</span>
                 <span class="window-pane pane-left" aria-hidden="true"></span>
                 <span class="window-pane pane-right" aria-hidden="true"></span>
                 <span class="day-label">1</span>
@@ -120,6 +124,7 @@
               <span class="window-arch" aria-hidden="true"></span>
               <span class="window-box">
                 <span class="window-glow" aria-hidden="true"></span>
+                <span class="interior-spark" aria-hidden="true">✦</span>
                 <span class="window-pane pane-left" aria-hidden="true"></span>
                 <span class="window-pane pane-right" aria-hidden="true"></span>
                 <span class="day-label">2</span>
@@ -135,6 +140,7 @@
               <span class="window-arch" aria-hidden="true"></span>
               <span class="window-box">
                 <span class="window-glow" aria-hidden="true"></span>
+                <span class="interior-spark" aria-hidden="true">✦</span>
                 <span class="window-pane pane-left" aria-hidden="true"></span>
                 <span class="window-pane pane-right" aria-hidden="true"></span>
                 <span class="day-label">3</span>
@@ -145,6 +151,7 @@
               <span class="window-arch" aria-hidden="true"></span>
               <span class="window-box">
                 <span class="window-glow" aria-hidden="true"></span>
+                <span class="interior-spark" aria-hidden="true">✦</span>
                 <span class="window-pane pane-left" aria-hidden="true"></span>
                 <span class="window-pane pane-right" aria-hidden="true"></span>
                 <span class="day-label">4</span>
@@ -170,6 +177,7 @@
               <!-- Hojas dobles de la puerta -->
               <span class="door-box">
                 <span class="window-glow" aria-hidden="true"></span>
+                <span class="interior-spark" aria-hidden="true">✦</span>
                 <span class="door-leaf leaf-left" aria-hidden="true">
                   <span class="leaf-panel"></span>
                 </span>
@@ -182,7 +190,7 @@
           </div>
         </div>
 
-        <!-- 3. Base y escalinata limpia -->
+        <!-- 3. Base de la casita -->
         <svg
           class="house-foundation"
           viewBox="0 0 340 28"
@@ -195,18 +203,28 @@
           <line x1="26" y1="18" x2="314" y2="18" stroke="#F3E2C6" stroke-width="1.4" stroke-linecap="round" />
           <line x1="20" y1="24" x2="320" y2="24" stroke="#F3E2C6" stroke-width="1.4" stroke-linecap="round" />
         </svg>
+
+        <!-- Mascota integrada en la esquina inferior izquierda de la casita -->
+        <img
+          src="public/mascota1.png"
+          alt="Mascota navideña Roló"
+          class="house-mascot"
+        />
       </div>
 
-      <!-- Pie discreto y equilibrado -->
+      <!-- Pie con progreso, reinicio y créditos -->
       <footer class="calendar-footer">
-        <span id="progress-status" class="progress-status">0 / 5 descubiertos</span>
-        <button type="button" id="reset-calendar" class="text-action-btn">Reiniciar</button>
+        <div class="footer-controls">
+          <span id="progress-status" class="progress-status">0 / 5 descubiertos</span>
+          <button type="button" id="reset-calendar" class="reset-outline-btn">Reiniciar</button>
+        </div>
+        <p class="studio-credits">Hecho por @studio222.oficial</p>
       </footer>
     </section>
   </main>
 
   <!-- ===============================================================
-       TARJETA DE REGALO (DISEÑO FIEL A LA REFERENCIA)
+       TARJETA DE REGALO MODAL
        =============================================================== -->
   <div
     id="gift-modal"
@@ -217,9 +235,9 @@
     hidden
   >
     <div class="gift-modal-card">
-      <!-- Cabecera superior: Día X | Título corto   X -->
+      <!-- Cabecera superior en Space Mono -->
       <header class="gift-modal-top">
-        <span id="modal-kicker" class="gift-modal-kicker">Día 1 | Título del regalito</span>
+        <span id="modal-kicker" class="gift-modal-kicker">Día 1 | Bienvenida dulce</span>
         <button
           type="button"
           id="modal-close"
@@ -230,7 +248,7 @@
         </button>
       </header>
 
-      <!-- Cuerpo centrado con el espiral original -->
+      <!-- Cuerpo centrado con el espiral y título en Fredoka -->
       <div class="gift-modal-body">
         <img
           src="public/espiral.png"
@@ -247,7 +265,7 @@
         <div id="modal-slot" class="gift-modal-slot"></div>
       </div>
 
-      <!-- Botón píldora crema inferior -->
+      <!-- Botón píldora crema inferior en Fredoka -->
       <footer class="gift-modal-bottom">
         <button type="button" id="modal-back" class="pill-return-btn">
           Volver a la casita

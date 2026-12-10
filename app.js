@@ -1,5 +1,18 @@
+/**
+ * ============================================================================
+ * CALENDARIO DE ADVIENTO · 5 DÍAS (ROLÓ BAKEHOUSE)
+ * ============================================================================
+ * Personaliza el contenido de cada día en `ADVENT_DATA.days`.
+ *
+ * Tipos disponibles (`type`):
+ *  - 'message' : Solo mensaje editorial centrado.
+ *  - 'coupon'  : Código promocional copiable con botón minimalista.
+ *  - 'link'    : Botón píldora hacia un enlace externo (WhatsApp, Spotify, etc.).
+ *  - 'image'   : Fotografía o tarjeta visual junto al mensaje.
+ */
+
 const ADVENT_DATA = {
-  storageKey: 'rolo_casita_minimal_v1',
+  storageKey: 'rolo_casita_minimal_v2',
 
   // Cambia a `true` si quieres bloquear los días según la fecha real de diciembre
   lockByDate: false,
@@ -55,13 +68,53 @@ const ADVENT_DATA = {
    ============================================================================ */
 let openedDays = new Set();
 let lastFocusedBtn = null;
+let isOpeningTransition = false;
 
 document.addEventListener('DOMContentLoaded', () => {
+  initSubtleSnow();
   loadOpenedDays();
   syncHouseUI();
   registerEvents();
 });
 
+/* ============================================================================
+   NIEVE CONTINUA SUTIL EN EL FONDO
+   ============================================================================ */
+function initSubtleSnow() {
+  const snowLayer = document.getElementById('snow-layer');
+  if (!snowLayer) return;
+
+  const flakeCount = window.innerWidth < 480 ? 22 : 32;
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < flakeCount; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+
+    const size = (Math.random() * 2.4 + 1.8).toFixed(1);
+    const left = (Math.random() * 100).toFixed(2);
+    const duration = (Math.random() * 10 + 12).toFixed(1);
+    const delay = (-Math.random() * 18).toFixed(1);
+    const opacity = (Math.random() * 0.26 + 0.16).toFixed(2);
+    const sway = `${(Math.random() * 24 - 12).toFixed(0)}px`;
+
+    flake.style.width = `${size}px`;
+    flake.style.height = `${size}px`;
+    flake.style.left = `${left}%`;
+    flake.style.opacity = opacity;
+    flake.style.animationDuration = `${duration}s`;
+    flake.style.animationDelay = `${delay}s`;
+    flake.style.setProperty('--sway', sway);
+
+    fragment.appendChild(flake);
+  }
+
+  snowLayer.appendChild(fragment);
+}
+
+/* ============================================================================
+   PERSISTENCIA Y ESTADO DE LA CASITA
+   ============================================================================ */
 function loadOpenedDays() {
   try {
     const saved = JSON.parse(localStorage.getItem(ADVENT_DATA.storageKey) || '[]');
@@ -108,6 +161,7 @@ function registerEvents() {
   });
 
   document.getElementById('reset-calendar').addEventListener('click', () => {
+    if (isOpeningTransition) return;
     openedDays.clear();
     saveOpenedDays();
     syncHouseUI();
@@ -127,6 +181,8 @@ function isDayLocked(day) {
 }
 
 function handleDayClick(el) {
+  if (isOpeningTransition) return;
+
   const day = Number(el.dataset.day);
   const gift = ADVENT_DATA.days[day];
   if (!gift) return;
@@ -140,6 +196,7 @@ function handleDayClick(el) {
   lastFocusedBtn = el;
   const isFirstTime = !openedDays.has(day);
 
+  isOpeningTransition = true;
   el.classList.add('is-opening');
 
   if (isFirstTime) {
@@ -147,10 +204,14 @@ function handleDayClick(el) {
     saveOpenedDays();
   }
 
+  // Espera progresiva para disfrutar el giro suave de las hojas antes de abrir la tarjeta
+  const revealDelay = isFirstTime ? 720 : 240;
+
   setTimeout(() => {
     syncHouseUI();
     openGiftModal(gift);
-  }, isFirstTime ? 420 : 140);
+    isOpeningTransition = false;
+  }, revealDelay);
 }
 
 function openGiftModal(gift) {
