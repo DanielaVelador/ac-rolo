@@ -1,0 +1,1125 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO — ROLO.BAKEHOUSE (CALENDARIO DE ADVIENTO DE 5 DÍAS)
+   ========================================================================== */
+:root {
+  /* Paleta oficial extraída de rolo.bakehouse + referencias */
+  --bg-desk: #F1E9DD;
+  --cream: #FAF5EE;
+  --cream-soft: #F3E9DC;
+  --burgundy: #7A191E;
+  --burgundy-deep: #520E12;
+  --espresso: #3D2314;
+  --cinnamon: #8C5327;
+  --ribbon-red: #B82025;
+  --sugar-gold: #D4A359;
+
+  /* Tipografías */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-script: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Sombras y radios */
+  --shadow-card: 0 24px 55px rgba(61, 35, 20, 0.16), 0 4px 14px rgba(61, 35, 20, 0.08);
+  --shadow-modal: 0 28px 65px rgba(36, 16, 8, 0.38);
+  --radius-card: 24px;
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--espresso);
+  background-color: var(--bg-desk);
+  /* Textura sutil de papel artesanal */
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(212, 163, 89, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(122, 25, 30, 0.08) 0%, transparent 45%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Capa de destellos festivos */
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  font-size: 14px;
+  animation: particleFly 1.1s var(--transition-smooth) forwards;
+}
+
+@keyframes particleFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(180deg);
+  }
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL DE LA POSTAL / CALENDARIO
+   ========================================================================== */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 14px;
+}
+
+.advent-card {
+  width: 100%;
+  max-width: 470px;
+  background-color: var(--cream);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  border: 1px solid rgba(61, 35, 20, 0.08);
+}
+
+/* ==========================================================================
+   1. ENCABEZADO EN PAPEL CREMA
+   ========================================================================== */
+.card-header {
+  padding: 28px 24px 12px;
+  text-align: center;
+  background-color: var(--cream);
+}
+
+.brand-badge-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.brand-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: 0 6px 16px rgba(61, 35, 20, 0.2);
+}
+
+/* Aro degradado cálido inspirado en el avatar oficial de Roló */
+.brand-circle::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--ribbon-red), var(--sugar-gold), var(--cinnamon));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+}
+
+.brand-swirl {
+  display: inline-block;
+  color: var(--sugar-gold);
+  transform: rotate(-10deg);
+}
+
+.brand-subtag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--cinnamon);
+}
+
+.dedication-pill {
+  display: inline-block;
+  margin: 2px auto 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: var(--cream-soft);
+  border: 1px dashed var(--cinnamon);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.script-intro {
+  margin: 0;
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--cinnamon);
+  line-height: 1.1;
+}
+
+.main-title {
+  margin: 2px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 5vw, 2.05rem);
+  font-weight: 700;
+  color: var(--espresso);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.star-accent {
+  color: var(--sugar-gold);
+  font-size: 1.15rem;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--cinnamon);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   DIVISORES DE PAPEL RASGADO
+   ========================================================================== */
+.torn-edge {
+  width: 100%;
+  height: 24px;
+  line-height: 0;
+  background-color: var(--burgundy);
+}
+
+.torn-edge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.torn-edge--top {
+  margin-bottom: -1px;
+}
+
+.torn-edge--bottom {
+  margin-top: -1px;
+}
+
+/* ==========================================================================
+   2. FACHADA BORGOÑA "LA CASITA DE ROLÓ"
+   ========================================================================== */
+.bakery-facade {
+  position: relative;
+  background-color: var(--burgundy);
+  background-image: radial-gradient(circle at 50% 18%, rgba(212, 163, 89, 0.12) 0%, transparent 60%);
+  padding: 8px 22px 26px;
+  color: var(--cream);
+}
+
+.bg-sparkle {
+  position: absolute;
+  color: var(--sugar-gold);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.s1 { top: 26px; left: 26px; font-size: 0.95rem; }
+.s2 { top: 44px; right: 30px; font-size: 0.85rem; animation-delay: 0.8s; }
+.s3 { bottom: 42px; left: 18px; font-size: 0.8rem; animation-delay: 1.5s; }
+.s4 { bottom: 60px; right: 20px; font-size: 1rem; animation-delay: 2.1s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+
+.roof-illustration {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto 10px;
+}
+
+.roof-illustration svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Cuadrícula arquitectónica de los 5 días */
+.facade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 16px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.door-item {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  color: var(--cream);
+  transition: transform 0.28s var(--transition-smooth);
+}
+
+.door-item:hover {
+  transform: translateY(-3px);
+}
+
+.door-item:focus-visible {
+  outline: 2px solid var(--sugar-gold);
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+
+.door-caption {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(250, 245, 238, 0.78);
+  font-weight: 600;
+}
+
+/* Etiqueta "Abierto ✓" cuando el día ya fue descubierto */
+.opened-tag {
+  position: absolute;
+  top: -8px;
+  right: 6px;
+  z-index: 6;
+  background-color: var(--sugar-gold);
+  color: var(--espresso);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s var(--transition-smooth);
+  pointer-events: none;
+}
+
+.door-item.is-opened .opened-tag {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Medallón festoneado (inspirado en Ref. 1) */
+.scallop-badge {
+  position: relative;
+  z-index: 4;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  border: 2px dashed var(--cinnamon);
+  box-shadow: 0 4px 10px rgba(34, 8, 10, 0.32);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.door-item:hover .scallop-badge {
+  background-color: #FFFDF9;
+  transform: scale(1.06);
+}
+
+/* Interior cálido revelado al abrir cada ventana/puerta */
+.window-interior {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #F5D59B 0%, #D4A359 68%, #9C662B 100%);
+  color: var(--espresso);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.interior-icon {
+  font-size: 1.35rem;
+}
+
+.interior-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+   DÍA 01: Ventana Arqueada con Toldo y Postigos Dobles
+   -------------------------------------------------------------------------- */
+.window-frame {
+  width: 100%;
+  height: 124px;
+  border: 1.8px solid var(--cream);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--burgundy-deep);
+  box-shadow: inset 0 0 0 3px rgba(250, 245, 238, 0.14);
+}
+
+.arch-frame {
+  border-radius: 75px 75px 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 600px;
+}
+
+.bakery-awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  z-index: 5;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cream) 0px,
+    var(--cream) 12px,
+    var(--ribbon-red) 12px,
+    var(--ribbon-red) 24px
+  );
+  border-bottom: 1.5px solid var(--cream);
+}
+
+.shutter {
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--burgundy);
+  border-top: 1px solid rgba(250, 245, 238, 0.45);
+  z-index: 3;
+  transition: transform 0.55s var(--transition-smooth);
+}
+
+.shutter-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid rgba(250, 245, 238, 0.65);
+}
+
+.shutter-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid rgba(250, 245, 238, 0.65);
+}
+
+.door-day-1.is-opening .shutter-left,
+.door-day-1.is-opened .shutter-left {
+  transform: rotateY(-105deg);
+}
+
+.door-day-1.is-opening .shutter-right,
+.door-day-1.is-opened .shutter-right {
+  transform: rotateY(105deg);
+}
+
+.door-day-1.is-opening .scallop-badge,
+.door-day-1.is-opened .scallop-badge {
+  opacity: 0.18;
+  transform: scale(0.75);
+}
+
+/* --------------------------------------------------------------------------
+   DÍA 02: Ventana del Rol de Canela (Giro 3D Postal)
+   -------------------------------------------------------------------------- */
+.flip-frame {
+  border-radius: 10px;
+  perspective: 700px;
+  background: transparent;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--transition-smooth);
+}
+
+.door-day-2.is-opening .flip-inner,
+.door-day-2.is-opened .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.flip-front {
+  background-color: var(--burgundy-deep);
+  padding: 6px;
+}
+
+.line-art-icon {
+  width: 68px;
+  height: 56px;
+}
+
+.flip-back {
+  background: radial-gradient(circle at center, #F5D59B 0%, #D4A359 75%);
+  color: var(--espresso);
+  transform: rotateY(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   DÍA 03: Rosetón Central del Osito Repostero (Protagonista)
+   -------------------------------------------------------------------------- */
+.door-day-3 {
+  grid-column: 1 / -1;
+  margin: 2px 0;
+}
+
+.rose-window-wrap {
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  padding: 6px;
+  border: 1.5px dashed var(--sugar-gold);
+  display: grid;
+  place-items: center;
+}
+
+.rose-window {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--burgundy-deep);
+}
+
+.rose-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-color: var(--burgundy-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.55s var(--transition-smooth), opacity 0.45s ease;
+}
+
+.bear-svg {
+  width: 96px;
+  height: 82px;
+  margin-top: -6px;
+}
+
+/* Sello de lacre rojo */
+.wax-seal {
+  position: absolute;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--ribbon-red);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--sugar-gold);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.door-day-3.is-opening .rose-cover,
+.door-day-3.is-opened .rose-cover {
+  transform: scale(1.22);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   DÍA 04: Escaparate con Listón Rojo Cruzado
+   -------------------------------------------------------------------------- */
+.gift-window {
+  border-radius: 10px;
+  height: 136px;
+}
+
+.ribbon-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-color: var(--burgundy-deep);
+  display: grid;
+  place-items: center;
+  transition: transform 0.5s var(--transition-smooth), opacity 0.45s ease;
+}
+
+.ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background-color: var(--ribbon-red);
+  border-left: 1px solid rgba(250, 245, 238, 0.5);
+  border-right: 1px solid rgba(250, 245, 238, 0.5);
+}
+
+.ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-color: var(--ribbon-red);
+  border-top: 1px solid rgba(250, 245, 238, 0.5);
+  border-bottom: 1px solid rgba(250, 245, 238, 0.5);
+}
+
+.door-day-4.is-opening .ribbon-cover,
+.door-day-4.is-opened .ribbon-cover {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   DÍA 05: Puerta Principal de la Panadería (Gran Final)
+   -------------------------------------------------------------------------- */
+.main-door-frame {
+  border-radius: 12px 12px 4px 4px;
+  height: 136px;
+  border-color: var(--sugar-gold);
+  display: flex;
+  flex-direction: column;
+}
+
+.door-transom {
+  height: 24px;
+  border-bottom: 1.5px solid var(--sugar-gold);
+  background-color: rgba(212, 163, 89, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--sugar-gold);
+}
+
+.door-body {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 650px;
+}
+
+.main-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--burgundy-deep);
+  z-index: 3;
+  padding: 8px;
+  transition: transform 0.6s var(--transition-smooth);
+}
+
+.leaf-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid var(--sugar-gold);
+}
+
+.leaf-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid var(--sugar-gold);
+}
+
+.door-panel-line {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(250, 245, 238, 0.45);
+  border-radius: 3px;
+}
+
+.wreath-badge {
+  position: relative;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--sugar-gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.door-day-5.is-opening .leaf-left,
+.door-day-5.is-opened .leaf-left {
+  transform: rotateY(-108deg);
+}
+
+.door-day-5.is-opening .leaf-right,
+.door-day-5.is-opened .leaf-right {
+  transform: rotateY(108deg);
+}
+
+.door-day-5.is-opening .wreath-badge,
+.door-day-5.is-opened .wreath-badge {
+  opacity: 0.15;
+  transform: scale(0.7);
+}
+
+.facade-base-line {
+  max-width: 396px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-top: 1.5px solid var(--cream);
+  border-bottom: 1px solid rgba(212, 163, 89, 0.7);
+}
+
+/* ==========================================================================
+   3. PIE DE TARJETA
+   ========================================================================== */
+.card-footer {
+  padding: 14px 24px 28px;
+  text-align: center;
+  background-color: var(--cream);
+}
+
+.progress-wrap {
+  margin-bottom: 12px;
+}
+
+.progress-dots {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.p-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cinnamon);
+  background-color: transparent;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.p-dot.is-active {
+  background-color: var(--ribbon-red);
+  border-color: var(--ribbon-red);
+  transform: scale(1.15);
+}
+
+.progress-text {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cinnamon);
+}
+
+.brand-motto {
+  margin: 6px 0 2px;
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--espresso);
+}
+
+.brand-handle {
+  margin: 0 0 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cinnamon);
+}
+
+.footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ghost-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cinnamon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ghost-btn:hover {
+  color: var(--ribbon-red);
+}
+
+.dot-sep {
+  color: var(--cinnamon);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   MODALES DE REVELACIÓN DE REGALO Y PERSONALIZACIÓN
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background-color: rgba(42, 18, 10, 0.68);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gift-sheet {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--cream);
+  border-radius: 22px;
+  border: 2px solid var(--sugar-gold);
+  box-shadow: var(--shadow-modal);
+  padding: 22px;
+  animation: slideUp 0.34s var(--transition-smooth);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.gift-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-day-pill {
+  background-color: var(--burgundy);
+  color: var(--cream);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.icon-close-btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(61, 35, 20, 0.2);
+  background-color: var(--cream-soft);
+  color: var(--espresso);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.icon-close-btn:hover {
+  background-color: var(--espresso);
+  color: var(--cream);
+}
+
+.modal-visual-header {
+  text-align: center;
+  font-size: 2.3rem;
+  margin-bottom: 6px;
+}
+
+.modal-gift-title {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--espresso);
+  line-height: 1.2;
+}
+
+.modal-gift-description {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--espresso);
+}
+
+/* Bloques dinámicos según tipo de regalo */
+.modal-dynamic-slot {
+  margin-bottom: 18px;
+}
+
+.coupon-box {
+  background-color: var(--cream-soft);
+  border: 1.5px dashed var(--ribbon-red);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+
+.coupon-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cinnamon);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.coupon-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.coupon-code {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--burgundy);
+  background: #FFFDF9;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(61, 35, 20, 0.15);
+}
+
+.copy-code-btn,
+.external-link-btn {
+  appearance: none;
+  border: none;
+  background-color: var(--ribbon-red);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.2s ease;
+}
+
+.copy-code-btn:hover,
+.external-link-btn:hover {
+  background-color: var(--burgundy);
+}
+
+.recipe-card {
+  background-color: var(--cream-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(140, 83, 39, 0.25);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.recipe-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--burgundy);
+}
+
+.recipe-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.gift-media-img {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+  margin-bottom: 10px;
+  border: 1px solid rgba(61, 35, 20, 0.12);
+}
+
+.video-embed-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--espresso);
+}
+
+.video-embed-wrap iframe,
+.video-embed-wrap video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.mystery-box-reveal {
+  text-align: center;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFFDF9 0%, var(--cream-soft) 100%);
+  border: 1.5px solid var(--sugar-gold);
+}
+
+.primary-btn {
+  width: 100%;
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--espresso);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.primary-btn:hover {
+  background-color: var(--burgundy);
+}
+
+/* Formulario personalizador */
+.customizer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.field-label input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(61, 35, 20, 0.22);
+  background-color: #FFFDF9;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--espresso);
+}
+
+.field-label input:focus {
+  outline: none;
+  border-color: var(--ribbon-red);
+}
+
+.copy-feedback {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  min-height: 1.2em;
+}
+
+/* Accesibilidad: respetar reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .bakery-facade {
+    padding: 8px 14px 22px;
+  }
+  .facade-grid {
+    gap: 14px 12px;
+  }
+  .window-frame {
+    height: 112px;
+  }
+  .rose-window-wrap {
+    width: 132px;
+    height: 132px;
+  }
+}
