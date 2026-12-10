@@ -1,16 +1,3 @@
-/**
- * ============================================================================
- * CALENDARIO DE ADVIENTO · 5 DÍAS (ROLÓ BAKEHOUSE)
- * ============================================================================
- * Personaliza el contenido de cada día en `ADVENT_DATA.days`.
- *
- * Tipos disponibles (`type`):
- *  - 'message' : Solo mensaje editorial centrado.
- *  - 'coupon'  : Código promocional copiable con botón minimalista.
- *  - 'link'    : Botón píldora hacia un enlace externo (WhatsApp, Spotify, etc.).
- *  - 'image'   : Fotografía o tarjeta visual junto al mensaje.
- */
-
 const ADVENT_DATA = {
   storageKey: 'rolo_casita_minimal_v2',
 
@@ -20,45 +7,39 @@ const ADVENT_DATA = {
 
   days: {
     1: {
-      headerText: 'Día 1 | Bienvenida dulce',
+      headerText: 'Día 1 | Sorpresa dulce',
       type: 'message',
-      title: 'Un detalle especial para ti',
+      title: 'Caja de 2 piezas de nuditos de Nutella',
       description:
-        'Comienza nuestra cuenta regresiva de cinco días. Gracias por acompañarnos y compartir el aroma de esta temporada.'
+        'Comienza nuestra cuenta regresiva de cinco días con dos nuditos recién horneados, suaves y rellenos de cremosa Nutella.'
     },
     2: {
-      headerText: 'Día 2 | Beneficio exclusivo',
-      type: 'coupon',
-      title: '15% de descuento en tu caja',
+      headerText: 'Día 2 | Antojo de cacao',
+      type: 'message',
+      title: 'Caja de 4 brownies',
       description:
-        'Disfruta un regalo especial en tu próximo pedido de roles recién horneados.',
-      couponCode: 'ROLO15'
+        'Cuatro brownies intensos de chocolate con centro húmedo y cubierta ligeramente crujiente, recién salidos del horno.'
     },
     3: {
-      headerText: 'Día 3 | Ambiente navideño',
-      type: 'link',
-      title: 'Música para acompañar tu café',
+      headerText: 'Día 3 | Clásico artesanal',
+      type: 'message',
+      title: 'Caja de 10 alfajores',
       description:
-        'Preparamos una selección tranquila de melodías navideñas para tus tardes de invierno.',
-      ctaText: 'Abrir playlist',
-      ctaUrl: 'https://open.spotify.com'
+        'Diez alfajores suaves que se deshacen en cada bocado, rellenos con generoso dulce de leche y un toque de azúcar glass.'
     },
     4: {
-      headerText: 'Día 4 | Antesala de Nochebuena',
+      headerText: 'Día 4 | Favorito de temporada',
       type: 'message',
-      title: 'Un detalle especial para ti',
+      title: 'Caja de 2 piezas de pastel de zanahoria',
       description:
-        'Mañana se abrirá la puerta principal de la casita con nuestra sorpresa final. Gracias por acompañarnos en cada día.'
+        'Dos rebanadas esponjosas de pastel de zanahoria con especias cálidas y nuestro cremoso betún de la casa.'
     },
     5: {
       headerText: 'Día 5 | Sorpresa final',
-      type: 'coupon',
-      title: '¡Feliz Navidad! Regalo especial',
+      type: 'message',
+      title: 'Mini cake de roles',
       description:
-        'Has abierto la puerta principal de nuestra casita. Canjea un topping gourmet sin costo en tu caja navideña.',
-      couponCode: 'NAVIDADROLO',
-      ctaText: 'Canjear por WhatsApp',
-      ctaUrl: 'https://wa.me/525611978255'
+        'Has abierto la puerta principal de nuestra casita. Disfruta nuestro clásico rol horneado en presentación mini cake para celebrar esta Navidad.'
     }
   }
 };
