@@ -1,0 +1,598 @@
+/* ==========================================================================
+   SISTEMA VISUAL MINIMALISTA · CALENDARIO DE ADVIENTO (#700100 + #F3E2C6)
+   Coherente con la estética limpia de las tarjetas de regalo
+   ========================================================================== */
+:root {
+  --crimson: #700100;
+  --crimson-hover: #7E0504;
+  --cream: #F3E2C6;
+  --cream-hover: #EBD4AF;
+  --cream-muted: rgba(243, 226, 198, 0.72);
+  --cream-line: rgba(243, 226, 198, 0.85);
+  --cream-subtle: rgba(243, 226, 198, 0.35);
+
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--crimson);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   DISPOSICIÓN PRINCIPAL Y ENCABEZADO
+   ========================================================================== */
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+}
+
+.calendar-container {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calendar-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brand-spiral {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.calendar-title {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+
+.calendar-subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+}
+
+/* ==========================================================================
+   CASITA DE ADVIENTO (ARQUITECTURA MONOLINEA LIMPIA)
+   ========================================================================== */
+.advent-house {
+  width: 100%;
+  max-width: 340px;
+}
+
+.house-roof,
+.house-foundation {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 80% de 340px = 272px (coincide con x=34 a x=306 del SVG) */
+.house-facade {
+  width: 80%;
+  margin: 0 auto;
+  border-left: 1.4px solid var(--cream-line);
+  border-right: 1.4px solid var(--cream-line);
+  padding: 18px 24px 0;
+}
+
+.facade-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.facade-divider {
+  height: 1px;
+  background-color: var(--cream-subtle);
+  margin: 18px 0;
+}
+
+/* ==========================================================================
+   VENTANAS (DÍAS 1 AL 4)
+   ========================================================================== */
+.house-window {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--cream);
+  transition: transform 0.25s var(--ease-smooth);
+}
+
+.house-window:hover {
+  transform: translateY(-2px);
+}
+
+.house-window:focus-visible,
+.house-door:focus-visible {
+  outline: 1.5px solid var(--cream);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.window-arch {
+  display: block;
+  width: 100%;
+  height: 20px;
+  border: 1.4px solid var(--cream-line);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.window-box {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  border: 1.4px solid var(--cream-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 480px;
+}
+
+.window-glow {
+  position: absolute;
+  inset: 0;
+  background-color: var(--cream);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.window-pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--crimson);
+  z-index: 2;
+  transition: transform 0.55s var(--ease-smooth), background-color 0.25s ease;
+}
+
+.pane-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 0.75px solid var(--cream-subtle);
+}
+
+.pane-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 0.75px solid var(--cream-subtle);
+}
+
+.house-window:hover .window-pane {
+  background-color: var(--crimson-hover);
+}
+
+.day-label {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cream);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Estado abierto de ventana */
+.house-window.is-opening .pane-left,
+.house-window.is-opened .pane-left {
+  transform: rotateY(-110deg);
+}
+
+.house-window.is-opening .pane-right,
+.house-window.is-opened .pane-right {
+  transform: rotateY(110deg);
+}
+
+.house-window.is-opening .window-glow,
+.house-window.is-opened .window-glow {
+  opacity: 0.92;
+}
+
+.house-window.is-opening .day-label,
+.house-window.is-opened .day-label {
+  color: var(--crimson);
+}
+
+/* ==========================================================================
+   PUERTA PRINCIPAL (DÍA 5 · SORPRESA FINAL)
+   ========================================================================== */
+.facade-ground {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.house-door {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 54%;
+  display: flex;
+  flex-direction: column;
+  color: var(--cream);
+  transition: transform 0.25s var(--ease-smooth);
+}
+
+.house-door:hover {
+  transform: translateY(-2px);
+}
+
+.door-transom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  height: 18px;
+  padding: 3px;
+  border: 1.4px solid var(--cream-line);
+  border-bottom: none;
+}
+
+.door-transom span {
+  border: 1px solid var(--cream-subtle);
+}
+
+.door-box {
+  position: relative;
+  height: 86px;
+  border: 1.4px solid var(--cream-line);
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 520px;
+}
+
+.door-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--crimson);
+  z-index: 2;
+  padding: 6px 5px;
+  transition: transform 0.6s var(--ease-smooth), background-color 0.25s ease;
+}
+
+.leaf-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid var(--cream-line);
+}
+
+.leaf-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid var(--cream-line);
+}
+
+.leaf-panel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--cream-subtle);
+}
+
+.house-door:hover .door-leaf {
+  background-color: var(--crimson-hover);
+}
+
+/* Distintivo píldora crema para diferenciar la puerta (Día 5) */
+.door-badge {
+  position: relative;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: var(--cream);
+  color: var(--crimson);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s ease;
+}
+
+.house-door.is-opening .leaf-left,
+.house-door.is-opened .leaf-left {
+  transform: rotateY(-112deg);
+}
+
+.house-door.is-opening .leaf-right,
+.house-door.is-opened .leaf-right {
+  transform: rotateY(112deg);
+}
+
+.house-door.is-opening .window-glow,
+.house-door.is-opened .window-glow {
+  opacity: 0.95;
+}
+
+/* ==========================================================================
+   PIE DISCRETO DE PROGRESO
+   ========================================================================== */
+.calendar-footer {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.74rem;
+  color: var(--cream-muted);
+}
+
+.text-action-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cream-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-action-btn:hover {
+  color: var(--cream);
+}
+
+/* ==========================================================================
+   TARJETA DE REGALO MODAL (ADAPTADA DE LA IMAGEN DE REFERENCIA)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(25, 0, 0, 0.76);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.22s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gift-modal-card {
+  width: 100%;
+  max-width: 390px;
+  min-height: 450px;
+  background-color: var(--crimson);
+  border: 1.5px solid var(--cream-subtle);
+  border-radius: 18px;
+  padding: 26px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  animation: cardAppear 0.32s var(--ease-smooth);
+}
+
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Fila superior: "Día 1 | Título del regalito" y "X" */
+.gift-modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gift-modal-kicker {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--cream);
+}
+
+.gift-modal-close {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--cream);
+  cursor: pointer;
+  line-height: 1.2;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.gift-modal-close:hover {
+  opacity: 1;
+}
+
+/* Cuerpo central con espiral, título en negrita y párrafo centrado */
+.gift-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: auto 0;
+  padding: 28px 6px;
+}
+
+.gift-modal-spiral {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  margin-bottom: 34px;
+}
+
+.gift-modal-title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--cream);
+}
+
+.gift-modal-text {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--cream);
+}
+
+/* Contenedor minimalista para cupón, enlace o imagen */
+.gift-modal-slot {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.gift-modal-slot:empty {
+  display: none;
+}
+
+.minimal-coupon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px dashed var(--cream-line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.minimal-coupon strong {
+  letter-spacing: 0.08em;
+}
+
+.minimal-inline-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--cream);
+  border-radius: 999px;
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 5px 12px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.minimal-inline-btn:hover {
+  background-color: var(--cream);
+  color: var(--crimson);
+}
+
+.minimal-gift-image {
+  width: 100%;
+  max-height: 170px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--cream-subtle);
+}
+
+/* Botón inferior píldora crema ("Volver a la casita") */
+.gift-modal-bottom {
+  width: 100%;
+}
+
+.pill-return-btn {
+  width: 100%;
+  appearance: none;
+  background-color: var(--cream);
+  color: var(--crimson);
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 400;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pill-return-btn:hover {
+  background-color: var(--cream-hover);
+}
+
+/* ==========================================================================
+   RESPONSIVE Y ACCESIBILIDAD
+   ========================================================================== */
+@media (max-width: 380px) {
+  .house-facade {
+    padding: 14px 18px 0;
+  }
+
+  .facade-row {
+    gap: 18px;
+  }
+
+  .window-box {
+    height: 68px;
+  }
+
+  .door-box {
+    height: 78px;
+  }
+
+  .gift-modal-card {
+    min-height: 410px;
+    padding: 22px 20px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
