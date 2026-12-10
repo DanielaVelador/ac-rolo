@@ -1,281 +1,187 @@
-/**
- * ============================================================================
- * CALENDARIO DE ADVIENTO DIGITAL · ROLO.BAKEHOUSE
- * Archivo de configuración y lógica interactiva (Vanilla JS)
- *
- * CÓMO PERSONALIZAR LOS 5 DÍAS:
- * Edita el objeto `CALENDAR_CONFIG.days` abajo. Cada día soporta distintos tipos
- * de regalo mediante la propiedad `type`:
- *  - 'coupon'   : Muestra un código de descuento copiable + botón opcional.
- *  - 'recipe'   : Muestra una tarjeta de receta/mensaje especial (y foto opcional).
- *  - 'surprise' : Muestra un vale sorpresa con botón de canje directo.
- *  - 'link'     : Muestra un botón hacia una playlist, menú secreto o web.
- *  - 'video'    : Inserta un video responsivo (YouTube embed o archivo MP4).
- *  - 'message'  : Dedicatoria editorial pura.
- * ============================================================================
- */
+const ADVENT_CONFIG = {
+  storageKey: 'casita_adviento_5dias_v1',
 
-const CALENDAR_CONFIG = {
-  brandName: 'rolo.bakehouse',
-  whatsappNumber: '525611978255',
-  storageKey: 'rolo_advent_opened_days_v1',
+  // Cambia a `true` si deseas que cada día se desbloquee según el calendario real
+  lockByDate: false,
+  startDayOfDecember: 20, // Día 1 = 20 dic ... Día 5 = 24 dic
 
-  // Cambia a `true` si deseas bloquear los días según la fecha real de diciembre
-  lockByCalendarDate: false,
-  startDayOfDecember: 20, // Ej. Día 1 = 20 dic ... Día 5 = 24 dic
-
-  days: {
+  gifts: {
     1: {
-      dayNumber: '01',
-      tag: 'DÍA 01 · BIENVENIDA DULCE',
-      icon: '🥐',
-      type: 'coupon',
-      title: '15% de descuento en tu primera caja navideña',
-      description:
-        'Comenzamos esta cuenta regresiva con el aroma de la canela recién horneada. Usa este código exclusivo en tu próximo pedido de roles.',
-      couponCode: 'ROLOADV15',
-      ctaText: 'Pedir por WhatsApp',
-      ctaUrl: 'https://wa.me/525611978255?text=Hola%20Rol%C3%B3%2C%20quiero%20canjear%20mi%20cup%C3%B3n%20ROLOADV15%20del%20Calendario%20de%20Adviento'
+      badge: 'DÍA 01 · PRIMERA VENTANA',
+      ornament: '✦',
+      type: 'message',
+      title: 'Comienza la cuenta regresiva',
+      message:
+        'Que estos cinco días previos a la Navidad estén llenos de calidez, pequeños detalles y momentos para disfrutar sin prisa.'
     },
     2: {
-      dayNumber: '02',
-      tag: 'DÍA 02 · RECETA SECRETA',
-      icon: '✨',
-      type: 'recipe',
-      title: 'Glaseado Cremoso de Vainilla y Canela',
-      description:
-        'Un pequeño secreto de nuestra cocina para acompañar tus desayunos decembrinos o darle un toque especial a tus postres en casa.',
-      // Opcional: coloca aquí la URL de una foto de producto
-      imageUrl: '',
-      recipeTitle: 'Ingredientes para 1 taza:',
-      recipeItems: [
-        '110 g de queso crema a temperatura ambiente',
-        '30 g de mantequilla sin sal suavizada',
-        '¾ de taza de azúcar glass tamizada',
-        '1 cucharadita de extracto natural de vainilla',
-        '1 pizca de canela molida y 1 cda. de leche tibia'
-      ]
+      badge: 'DÍA 02 · SEGUNDA VENTANA',
+      ornament: '✧',
+      type: 'coupon',
+      title: 'Un detalle especial para ti',
+      message:
+        'Disfruta de un 15% de descuento exclusivo utilizando este código en tu próxima compra navideña.',
+      couponCode: 'NAVIDAD15',
+      ctaText: 'Canjear beneficio',
+      ctaUrl: '#'
     },
     3: {
-      dayNumber: '03',
-      tag: 'DÍA 03 · SORPRESA DEL OSITO',
-      icon: '🧸',
-      type: 'surprise',
-      title: '¡Ganaste un Rol Clásico de Canela Gratis!',
-      description:
-        'Nuestro osito repostero preparó una sorpresa especial para ti: en la compra de cualquier caja de 4 roles, te regalamos 1 Rol Clásico adicional.',
-      badgeText: 'VALE DULCE · CÓDIGO: OSITOROLO',
-      ctaText: 'Reclamar mi rol gratis',
-      ctaUrl: 'https://wa.me/525611978255?text=Hola%20Rol%C3%B3%2C%20gan%C3%A9%20el%20vale%20OSITOROLO%20del%20D%C3%ADa%203'
-    },
-    4: {
-      dayNumber: '04',
-      tag: 'DÍA 04 · AMBIENTE DE PANADERÍA',
-      icon: '🎶',
+      badge: 'DÍA 03 · TERCERA VENTANA',
+      ornament: '✦',
       type: 'link',
-      title: 'Playlist: Horneando en Navidad',
-      description:
-        'Preparamos una selección cálida de jazz navideño y melodías acústicas para acompañarte mientras envuelves regalos o disfrutas un café.',
-      ctaText: 'Escuchar playlist navideña',
+      title: 'Música para una tarde de invierno',
+      message:
+        'Preparamos una selección de melodías cálidas y clásicos navideños para acompañar tu café o cena en casa.',
+      ctaText: 'Escuchar selección',
       ctaUrl: 'https://open.spotify.com'
     },
+    4: {
+      badge: 'DÍA 04 · CUARTA VENTANA',
+      ornament: '✧',
+      type: 'message',
+      title: 'Casi llegamos a Nochebuena',
+      message:
+        'Mañana se abrirá la puerta principal de la casita con nuestra sorpresa final. Gracias por acompañarnos en cada día.'
+    },
     5: {
-      dayNumber: '05',
-      tag: 'DÍA 05 · GRAN FINAL DE ADVIENTO',
-      icon: '🎄',
+      badge: 'DÍA 05 · PUERTA PRINCIPAL',
+      ornament: '★',
       type: 'coupon',
-      title: 'Pase VIP al Christmas Menu + Topping Extra',
-      description:
-        '¡Felicidades por abrir las 5 puertas de La Casita de Roló! Disfruta topping gourmet sin costo (Biscoff, nuez caramelizada o frutos rojos) en tu caja navideña.',
-      couponCode: 'NAVIDADROLO',
-      ctaText: 'Reservar mi caja navideña',
-      ctaUrl: 'https://wa.me/525611978255?text=Hola%20Rol%C3%B3%2C%20complet%C3%A9%20los%205%20d%C3%ADas%20y%20quiero%20usar%20NAVIDADROLO'
+      title: '¡Feliz Navidad! Sorpresa Final',
+      message:
+        'Has abierto la puerta principal de nuestra casita navideña. Reclama tu regalo especial de Nochebuena con el siguiente código.',
+      couponCode: 'NOCHEBUENA25',
+      ctaText: 'Reclamar sorpresa final',
+      ctaUrl: '#'
     }
   }
 };
 
 /* ============================================================================
-   ESTADO DE LA APLICACIÓN
+   LÓGICA INTERACTIVA DEL CALENDARIO
    ============================================================================ */
 let openedDays = new Set();
-let lastFocusedElement = null;
+let lastTrigger = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  loadOpenedState();
-  applyUrlDedication();
-  syncDoorsUI();
+  loadState();
+  renderHouseState();
   bindEvents();
 });
 
-/* ============================================================================
-   PERSISTENCIA Y PERSONALIZACIÓN POR URL (?para=Nombre&de=Remitente)
-   ============================================================================ */
-function loadOpenedState() {
+function loadState() {
   try {
-    const saved = JSON.parse(localStorage.getItem(CALENDAR_CONFIG.storageKey) || '[]');
-    if (Array.isArray(saved)) {
-      openedDays = new Set(saved.map(Number));
+    const raw = localStorage.getItem(ADVENT_CONFIG.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        openedDays = new Set(parsed.map(Number));
+      }
     }
-  } catch (err) {
+  } catch (e) {
     openedDays = new Set();
   }
 }
 
-function saveOpenedState() {
+function saveState() {
   try {
-    localStorage.setItem(CALENDAR_CONFIG.storageKey, JSON.stringify([...openedDays]));
-  } catch (err) {
-    // Ignorar errores de almacenamiento privado
+    localStorage.setItem(ADVENT_CONFIG.storageKey, JSON.stringify([...openedDays]));
+  } catch (e) {
+    // Ignorar en modo incógnito restringido
   }
 }
 
-function applyUrlDedication() {
-  const params = new URLSearchParams(window.location.search);
-  const toName = (params.get('para') || '').trim();
-  const fromName = (params.get('de') || '').trim();
-  updateDedicationBanner(toName, fromName);
-}
-
-function updateDedicationBanner(toName, fromName) {
-  const banner = document.getElementById('dedication-banner');
-  const textEl = document.getElementById('dedication-text');
-
-  if (!toName && !fromName) {
-    banner.hidden = true;
-    return;
-  }
-
-  const parts = [];
-  if (toName) parts.push(`Para: ${toName}`);
-  if (fromName) parts.push(`De: ${fromName}`);
-  textEl.textContent = parts.join(' · ');
-  banner.hidden = false;
-}
-
-/* ============================================================================
-   SINCRONIZACIÓN DE PUERTAS Y PROGRESO
-   ============================================================================ */
-function syncDoorsUI() {
-  const doorButtons = document.querySelectorAll('.door-item');
-  doorButtons.forEach((btn) => {
-    const day = Number(btn.dataset.day);
+function renderHouseState() {
+  const interactiveElements = document.querySelectorAll('[data-day]');
+  interactiveElements.forEach((el) => {
+    const day = Number(el.dataset.day);
     const isOpened = openedDays.has(day);
-    btn.classList.toggle('is-opened', isOpened);
-    btn.classList.remove('is-opening');
+    el.classList.toggle('is-opened', isOpened);
+    el.classList.remove('is-opening');
   });
 
-  // Actualizar puntos y contador
+  const label = document.getElementById('progress-label');
   const count = openedDays.size;
-  document.querySelectorAll('.p-dot').forEach((dot) => {
-    const dotDay = Number(dot.dataset.dot);
-    dot.classList.toggle('is-active', openedDays.has(dotDay));
-  });
-
-  const progressText = document.getElementById('progress-text');
-  progressText.textContent =
+  label.textContent =
     count === 5
-      ? '¡5 de 5 sorpresas descubiertas! Feliz Navidad ✦'
-      : `${count} de 5 sorpresas descubiertas`;
+      ? '5 de 5 días descubiertos · ¡Feliz Navidad!'
+      : `${count} de 5 días descubiertos`;
 }
 
-/* ============================================================================
-   MANEJO DE EVENTOS E INTERACCIÓN DE LOS 5 DÍAS
-   ============================================================================ */
 function bindEvents() {
-  // Clic en cada una de las 5 puertas/ventanas
-  document.querySelectorAll('.door-item').forEach((btn) => {
-    btn.addEventListener('click', () => handleDoorClick(btn));
+  document.querySelectorAll('[data-day]').forEach((el) => {
+    el.addEventListener('click', () => onElementClick(el));
   });
 
-  // Cerrar modal de regalo
-  document.getElementById('btn-close-gift').addEventListener('click', closeGiftModal);
-  document.getElementById('btn-back-facade').addEventListener('click', closeGiftModal);
-  document.getElementById('gift-modal').addEventListener('click', (e) => {
-    if (e.target.id === 'gift-modal') closeGiftModal();
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('modal-back-btn').addEventListener('click', closeModal);
+
+  document.getElementById('gift-modal').addEventListener('click', (event) => {
+    if (event.target.id === 'gift-modal') closeModal();
   });
 
-  // Personalizador de regalo
-  document.getElementById('btn-open-customizer').addEventListener('click', openCustomizerModal);
-  document.getElementById('btn-close-customizer').addEventListener('click', closeCustomizerModal);
-  document.getElementById('customizer-modal').addEventListener('click', (e) => {
-    if (e.target.id === 'customizer-modal') closeCustomizerModal();
-  });
-  document.getElementById('customizer-form').addEventListener('submit', handleCustomizerSubmit);
-
-  // Reiniciar progreso
-  document.getElementById('btn-reset-calendar').addEventListener('click', () => {
+  document.getElementById('reset-btn').addEventListener('click', () => {
     openedDays.clear();
-    saveOpenedState();
-    syncDoorsUI();
+    saveState();
+    renderHouseState();
   });
 
-  // Tecla Escape para cerrar modales
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeGiftModal();
-      closeCustomizerModal();
-    }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeModal();
   });
 }
 
-function isDayDateLocked(dayNumber) {
-  if (!CALENDAR_CONFIG.lockByCalendarDate) return false;
+function isLockedByDate(day) {
+  if (!ADVENT_CONFIG.lockByDate) return false;
   const now = new Date();
   const isDecember = now.getMonth() === 11;
-  const requiredDay = CALENDAR_CONFIG.startDayOfDecember + (dayNumber - 1);
-  return !isDecember || now.getDate() < requiredDay;
+  const targetDay = ADVENT_CONFIG.startDayOfDecember + (day - 1);
+  return !isDecember || now.getDate() < targetDay;
 }
 
-function handleDoorClick(btn) {
-  const day = Number(btn.dataset.day);
-  const giftData = CALENDAR_CONFIG.days[day];
-  if (!giftData) return;
+function onElementClick(el) {
+  const day = Number(el.dataset.day);
+  const gift = ADVENT_CONFIG.gifts[day];
+  if (!gift) return;
 
-  if (isDayDateLocked(day)) {
-    const unlockDate = CALENDAR_CONFIG.startDayOfDecember + (day - 1);
-    alert(`Esta puerta se abrirá el ${unlockDate} de diciembre.`);
+  if (isLockedByDate(day)) {
+    const unlockDate = ADVENT_CONFIG.startDayOfDecember + (day - 1);
+    alert(`Esta sorpresa estará disponible el ${unlockDate} de diciembre.`);
     return;
   }
 
-  lastFocusedElement = btn;
-  const firstTimeOpening = !openedDays.has(day);
+  lastTrigger = el;
+  const isFirstOpen = !openedDays.has(day);
 
-  // Activar animación arquitectónica de apertura
-  btn.classList.add('is-opening');
+  // Activa la apertura física de las hojas de la ventana o puerta
+  el.classList.add('is-opening');
 
-  if (firstTimeOpening) {
-    spawnSparkleBurst(btn);
+  if (isFirstOpen) {
     openedDays.add(day);
-    saveOpenedState();
+    saveState();
   }
 
-  // Esperar a que la puerta se abra suavemente antes de desplegar la tarjeta
-  const delay = firstTimeOpening ? 440 : 140;
+  // Espera a que se aprecie el giro 3D de la ventana/puerta antes de abrir la tarjeta
   setTimeout(() => {
-    syncDoorsUI();
-    openGiftModal(giftData);
-  }, delay);
+    renderHouseState();
+    openModal(gift);
+  }, isFirstOpen ? 480 : 160);
 }
 
-/* ============================================================================
-   RENDERIZADO POLIMÓRFICO DEL REGALO
-   ============================================================================ */
-function openGiftModal(gift) {
-  const modal = document.getElementById('gift-modal');
-  document.getElementById('modal-day-pill').textContent = gift.tag;
-  document.getElementById('modal-visual-header').textContent = gift.icon || '✦';
-  document.getElementById('modal-gift-title').textContent = gift.title;
-  document.getElementById('modal-gift-description').textContent = gift.description;
+function openModal(gift) {
+  document.getElementById('modal-day-badge').textContent = gift.badge;
+  document.getElementById('modal-ornament').textContent = gift.ornament || '✦';
+  document.getElementById('modal-title').textContent = gift.title;
+  document.getElementById('modal-message').textContent = gift.message;
 
-  const slot = document.getElementById('modal-dynamic-slot');
-  slot.innerHTML = buildDynamicGiftHTML(gift);
+  const extraContainer = document.getElementById('modal-extra');
+  extraContainer.innerHTML = renderGiftExtra(gift);
 
-  // Vincular botón de copiado si es un cupón
-  const copyBtn = slot.querySelector('[data-copy-code]');
+  const copyBtn = extraContainer.querySelector('[data-copy]');
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      const code = copyBtn.getAttribute('data-copy-code');
-      copyTextToClipboard(code, () => {
+      const code = copyBtn.getAttribute('data-copy');
+      copyToClipboard(code, () => {
         copyBtn.textContent = '¡Código copiado!';
         setTimeout(() => {
           copyBtn.textContent = 'Copiar código';
@@ -284,177 +190,80 @@ function openGiftModal(gift) {
     });
   }
 
+  const modal = document.getElementById('gift-modal');
   modal.hidden = false;
-  document.getElementById('btn-back-facade').focus();
+  document.getElementById('modal-back-btn').focus();
 }
 
-function buildDynamicGiftHTML(gift) {
-  switch (gift.type) {
-    case 'coupon':
-      return `
-        <div class="coupon-box">
-          <span class="coupon-label">Código promocional</span>
-          <div class="coupon-code-row">
-            <span class="coupon-code">${escapeHTML(gift.couponCode)}</span>
-            <button type="button" class="copy-code-btn" data-copy-code="${escapeHTML(gift.couponCode)}">
-              Copiar código
-            </button>
-          </div>
+function renderGiftExtra(gift) {
+  if (gift.type === 'coupon' && gift.couponCode) {
+    const hasLink = gift.ctaUrl && gift.ctaUrl !== '#';
+    return `
+      <div class="coupon-panel">
+        <span class="coupon-code-text">${escapeHTML(gift.couponCode)}</span>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="action-outline-btn" data-copy="${escapeHTML(gift.couponCode)}">
+            Copiar código
+          </button>
           ${
-            gift.ctaUrl
-              ? `<div style="margin-top: 12px;">
-                   <a href="${escapeHTML(gift.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="external-link-btn">
-                     ${escapeHTML(gift.ctaText || 'Canjear ahora')}
-                   </a>
-                 </div>`
-              : ''
-          }
-        </div>
-      `;
-
-    case 'recipe':
-      return `
-        ${gift.imageUrl ? `<img src="${escapeHTML(gift.imageUrl)}" alt="${escapeHTML(gift.title)}" class="gift-media-img" />` : ''}
-        <div class="recipe-card">
-          <h3>${escapeHTML(gift.recipeTitle || 'Receta de la casa')}</h3>
-          <ul>
-            ${(gift.recipeItems || []).map((item) => `<li>${escapeHTML(item)}</li>`).join('')}
-          </ul>
-        </div>
-      `;
-
-    case 'surprise':
-      return `
-        <div class="mystery-box-reveal">
-          <p style="margin:0 0 10px; font-weight:700; color:var(--burgundy); font-size:0.86rem;">
-            ${escapeHTML(gift.badgeText || 'SORPRESA DESBLOQUEADA')}
-          </p>
-          ${
-            gift.ctaUrl
-              ? `<a href="${escapeHTML(gift.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="external-link-btn">
-                   ${escapeHTML(gift.ctaText || 'Reclamar sorpresa')}
+            hasLink
+              ? `<a href="${escapeHTML(gift.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="action-outline-btn">
+                   ${escapeHTML(gift.ctaText || 'Canjear')}
                  </a>`
               : ''
           }
         </div>
-      `;
-
-    case 'link':
-      return `
-        <div style="text-align:center;">
-          <a href="${escapeHTML(gift.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="external-link-btn">
-            ${escapeHTML(gift.ctaText || 'Abrir enlace')} →
-          </a>
-        </div>
-      `;
-
-    case 'video':
-      return `
-        <div class="video-embed-wrap">
-          <iframe
-            src="${escapeHTML(gift.videoUrl)}"
-            title="${escapeHTML(gift.title)}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
-      `;
-
-    case 'message':
-    default:
-      return '';
+      </div>
+    `;
   }
+
+  if (gift.type === 'link' && gift.ctaUrl) {
+    return `
+      <a href="${escapeHTML(gift.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="action-outline-btn">
+        ${escapeHTML(gift.ctaText || 'Abrir enlace')}
+      </a>
+    `;
+  }
+
+  if (gift.type === 'image' && gift.imageUrl) {
+    return `
+      <img src="${escapeHTML(gift.imageUrl)}" alt="${escapeHTML(gift.title)}" class="gift-preview-img" />
+      ${
+        gift.ctaUrl && gift.ctaUrl !== '#'
+          ? `<a href="${escapeHTML(gift.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="action-outline-btn">
+               ${escapeHTML(gift.ctaText || 'Ver más')}
+             </a>`
+          : ''
+      }
+    `;
+  }
+
+  return '';
 }
 
-function closeGiftModal() {
+function closeModal() {
   const modal = document.getElementById('gift-modal');
   if (modal.hidden) return;
   modal.hidden = true;
-  if (lastFocusedElement) lastFocusedElement.focus();
+  if (lastTrigger) lastTrigger.focus();
 }
 
-/* ============================================================================
-   PERSONALIZADOR PARA CLIENTES (GENERADOR DE ENLACE)
-   ============================================================================ */
-function openCustomizerModal() {
-  const params = new URLSearchParams(window.location.search);
-  document.getElementById('input-to').value = params.get('para') || '';
-  document.getElementById('input-from').value = params.get('de') || '';
-  document.getElementById('customizer-feedback').textContent = '';
-  document.getElementById('customizer-modal').hidden = false;
-  document.getElementById('input-to').focus();
-}
-
-function closeCustomizerModal() {
-  document.getElementById('customizer-modal').hidden = true;
-}
-
-function handleCustomizerSubmit(e) {
-  e.preventDefault();
-  const toVal = document.getElementById('input-to').value.trim();
-  const fromVal = document.getElementById('input-from').value.trim();
-
-  const url = new URL(window.location.href);
-  if (toVal) url.searchParams.set('para', toVal);
-  else url.searchParams.delete('para');
-
-  if (fromVal) url.searchParams.set('de', fromVal);
-  else url.searchParams.delete('de');
-
-  window.history.replaceState({}, '', url.toString());
-  updateDedicationBanner(toVal, fromVal);
-
-  copyTextToClipboard(url.toString(), () => {
-    document.getElementById('customizer-feedback').textContent =
-      '¡Dedicatoria aplicada y enlace copiado al portapapeles!';
-  });
-}
-
-/* ============================================================================
-   UTILIDADES (PARTÍCULAS FESTIVAS, PORTAPAPELES, SEGURIDAD HTML)
-   ============================================================================ */
-function spawnSparkleBurst(targetEl) {
-  const layer = document.getElementById('sparkle-layer');
-  const rect = targetEl.getBoundingClientRect();
-  const originX = rect.left + rect.width / 2;
-  const originY = rect.top + rect.height / 2;
-  const symbols = ['✦', '✧', '✦', '•'];
-  const colors = ['#D4A359', '#FAF5EE', '#B82025'];
-
-  for (let i = 0; i < 14; i++) {
-    const span = document.createElement('span');
-    span.className = 'particle';
-    span.textContent = symbols[i % symbols.length];
-    span.style.left = `${originX}px`;
-    span.style.top = `${originY}px`;
-    span.style.color = colors[i % colors.length];
-
-    const angle = (Math.PI * 2 * i) / 14;
-    const distance = 45 + Math.random() * 55;
-    span.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
-    span.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
-
-    layer.appendChild(span);
-    setTimeout(() => span.remove(), 1150);
-  }
-}
-
-function copyTextToClipboard(text, onSuccess) {
+function copyToClipboard(text, callback) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+    navigator.clipboard.writeText(text).then(callback).catch(() => fallbackCopy(text, callback));
   } else {
-    fallbackCopy(text, onSuccess);
+    fallbackCopy(text, callback);
   }
 }
 
-function fallbackCopy(text, onSuccess) {
-  const temp = document.createElement('textarea');
-  temp.value = text;
-  document.body.appendChild(temp);
-  temp.select();
+function fallbackCopy(text, callback) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  document.body.appendChild(textarea);
+  textarea.select();
   document.execCommand('copy');
-  temp.remove();
-  if (onSuccess) onSuccess();
+  textarea.remove();
+  if (callback) callback();
 }
 
 function escapeHTML(str) {

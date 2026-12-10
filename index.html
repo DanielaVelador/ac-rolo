@@ -3,393 +3,360 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendario de Adviento · Roló Bakehouse</title>
-  <meta name="description" content="5 días de dulces sorpresas navideñas por Roló | Roles de Canela Colima." />
+  <title>5 Días de Navidad · Calendario de Adviento</title>
 
-  <!-- Tipografías editoriales y artesanales (Google Fonts) -->
+  <!-- Tipografías editoriales y caligráficas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="vistas/styles.css" />
 </head>
 <body>
-  <!-- Contenedor para partículas festivas (dorado azúcar y canela) -->
-  <div id="sparkle-layer" class="sparkle-layer" aria-hidden="true"></div>
+  <!-- Nieve ambiental sutil -->
+  <div class="snow-ambient" aria-hidden="true"></div>
 
-  <main class="page-wrapper">
-    <article class="advent-card" aria-label="Calendario de Adviento de 5 días de Roló Bakehouse">
-
-      <!-- =========================================================
-           1. ENCABEZADO EN PAPEL CREMA ARTESANAL
-           ========================================================= -->
-      <header class="card-header">
-        <!-- Emblema circular estilo sello de Roló -->
-        <div class="brand-badge-wrap">
-          <div class="brand-circle" aria-hidden="true">
-            <span class="brand-wordmark">R<span class="brand-swirl">O</span>LÓ</span>
-          </div>
-          <span class="brand-subtag">ROLES DE CANELA · COLIMA</span>
-        </div>
-
-        <!-- Dedicatoria personalizable (se actualiza vía JS o parámetro URL) -->
-        <div id="dedication-banner" class="dedication-pill" hidden>
-          <span id="dedication-text">Para: Ti · De: Roló Bakehouse</span>
-        </div>
-
-        <p class="script-intro">Bienvenidos al</p>
-        <h1 class="main-title">
-          <span class="star-accent" aria-hidden="true">✦</span>
-          Calendario de Adviento
-          <span class="star-accent" aria-hidden="true">✦</span>
-        </h1>
-        <p class="subtitle">Descubre 5 dulces sorpresas horneadas para ti</p>
+  <main class="stage">
+    <section class="calendar-wrapper" aria-label="Calendario de Adviento de 5 días">
+      <!-- Encabezado inspirado en la composición tipográfica de la referencia -->
+      <header class="calendar-header">
+        <p class="header-kicker">5 DÍAS DE</p>
+        <h1 class="header-script">Navidad</h1>
+        <p class="header-hint">Abre cada ventana y descubre la sorpresa final en la puerta</p>
       </header>
 
-      <!-- Borde inferior de papel rasgado (transición Crema -> Borgoña) -->
-      <div class="torn-edge torn-edge--top" aria-hidden="true">
-        <svg viewBox="0 0 480 28" preserveAspectRatio="none">
+      <!-- ===============================================================
+           CASITA DE ADVIENTO (4 VENTANAS = DÍAS 1-4 · 1 PUERTA = DÍA 5)
+           =============================================================== -->
+      <div class="canal-house">
+        <!-- 1. HASTIAL / TECHO CON MOÑO, ÓCULO Y LADRILLOS MONOLINEA -->
+        <svg
+          class="house-gable"
+          viewBox="0 0 360 138"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <!-- Moño decorativo coronando la fachada -->
           <path
-            d="M0,0 L480,0 L480,14 L462,19 L441,11 L418,21 L392,13 L366,22 L340,12 L312,20 L285,11 L258,23 L230,13 L201,21 L174,10 L146,22 L119,12 L91,20 L64,11 L37,22 L16,14 L0,19 Z"
-            fill="#FAF5EE"
+            d="M180 23C167 9 145 9 147 21C149 29 168 26 180 23Z"
+            stroke="#F7EFE6"
+            stroke-width="1.5"
+            stroke-linejoin="round"
           />
-        </svg>
-      </div>
-
-      <!-- =========================================================
-           2. FACHADA ILUSTRADA "LA CASITA DE ROLÓ" (5 DÍAS)
-           ========================================================= -->
-      <section class="bakery-facade" aria-label="Fachada interactiva de 5 días">
-        <!-- Destellos decorativos de fondo -->
-        <span class="bg-sparkle s1" aria-hidden="true">✦</span>
-        <span class="bg-sparkle s2" aria-hidden="true">✧</span>
-        <span class="bg-sparkle s3" aria-hidden="true">✦</span>
-        <span class="bg-sparkle s4" aria-hidden="true">✧</span>
-
-        <!-- Techo a dos aguas con moño de listón festivo (SVG monolinea) -->
-        <div class="roof-illustration" aria-hidden="true">
-          <svg viewBox="0 0 420 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Chimenea con humo de canela -->
-            <path d="M294 42V22H316V53" stroke="#FAF5EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M290 22H320" stroke="#FAF5EE" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M305 16C305 11 311 10 310 5" stroke="#D4A359" stroke-width="1.4" stroke-linecap="round" />
-            <path d="M312 14C312 10 317 9 316 4" stroke="#D4A359" stroke-width="1.2" stroke-linecap="round" />
-
-            <!-- Moño central coronando el techo -->
-            <path
-              d="M210 24C198 10 176 9 178 21C180 30 198 27 210 24Z"
-              fill="#B82025"
-              stroke="#FAF5EE"
-              stroke-width="1.6"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M210 24C222 10 244 9 242 21C240 30 222 27 210 24Z"
-              fill="#B82025"
-              stroke="#FAF5EE"
-              stroke-width="1.6"
-              stroke-linejoin="round"
-            />
-            <path d="M206 26L193 41" stroke="#FAF5EE" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M214 26L227 41" stroke="#FAF5EE" stroke-width="1.6" stroke-linecap="round" />
-            <circle cx="210" cy="24" r="3.5" fill="#FAF5EE" />
-
-            <!-- Estructura del techo editorial -->
-            <path d="M28 96L210 30L392 96" stroke="#FAF5EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M46 96L210 37L374 96" stroke="#FAF5EE" stroke-width="1.1" stroke-dasharray="3 4" />
-            <line x1="24" y1="96" x2="396" y2="96" stroke="#FAF5EE" stroke-width="1.8" stroke-linecap="round" />
-
-            <!-- Óculo decorativo bajo el techo -->
-            <circle cx="210" cy="69" r="14" stroke="#FAF5EE" stroke-width="1.5" />
-            <circle cx="210" cy="69" r="9" stroke="#D4A359" stroke-width="1.1" stroke-dasharray="2 3" />
-          </svg>
-        </div>
-
-        <!-- Cuadrícula arquitectónica de los 5 elementos interactivos -->
-        <div class="facade-grid">
-
-          <!-- DÍA 01: Ventana Arqueada con Toldo de Panadería -->
-          <button
-            type="button"
-            class="door-item door-day-1"
-            data-day="1"
-            aria-label="Abrir sorpresa del Día 1"
-          >
-            <span class="opened-tag" aria-hidden="true">Abierto ✓</span>
-            <div class="window-frame arch-frame">
-              <!-- Toldo rayado -->
-              <div class="bakery-awning" aria-hidden="true"></div>
-              <!-- Interior cálido que se revela al abrir -->
-              <div class="window-interior">
-                <span class="interior-icon">✦</span>
-                <span class="interior-label">Ver regalo</span>
-              </div>
-              <!-- Postigos dobles animados -->
-              <div class="shutter shutter-left" aria-hidden="true"></div>
-              <div class="shutter shutter-right" aria-hidden="true"></div>
-              <!-- Medallón festoneado con número -->
-              <span class="scallop-badge">01</span>
-            </div>
-            <span class="door-caption">Vitrina Norte</span>
-          </button>
-
-          <!-- DÍA 02: Ventana del Rol de Canela Humeante -->
-          <button
-            type="button"
-            class="door-item door-day-2"
-            data-day="2"
-            aria-label="Abrir sorpresa del Día 2"
-          >
-            <span class="opened-tag" aria-hidden="true">Abierto ✓</span>
-            <div class="window-frame flip-frame">
-              <div class="flip-inner">
-                <!-- Cara frontal con ilustración monolinea de rol de canela -->
-                <div class="flip-front">
-                  <svg class="line-art-icon" viewBox="0 0 80 68" fill="none" aria-hidden="true">
-                    <!-- Vapor aromático -->
-                    <path d="M29 18C29 13 34 12 33 7" stroke="#D4A359" stroke-width="1.5" stroke-linecap="round" />
-                    <path d="M40 16C40 11 45 10 44 5" stroke="#D4A359" stroke-width="1.5" stroke-linecap="round" />
-                    <path d="M51 18C51 13 56 12 55 7" stroke="#D4A359" stroke-width="1.5" stroke-linecap="round" />
-                    <!-- Rol de canela -->
-                    <path d="M18 42C18 31 28 24 40 24C52 24 62 31 62 42V50C62 54 52 57 40 57C28 57 18 54 18 50V42Z" stroke="#FAF5EE" stroke-width="1.7" />
-                    <path d="M25 39C25 32 32 28 40 28C48 28 55 32 55 39C55 44 48 47 40 47C34 47 30 44 30 40C30 36 35 34 40 34C44 34 46 36 46 38" stroke="#FAF5EE" stroke-width="1.6" stroke-linecap="round" />
-                    <!-- Glaseado cayendo -->
-                    <path d="M22 44C24 49 27 49 29 45C31 50 35 51 37 46C40 51 44 51 46 46C49 50 53 49 55 45" stroke="#D4A359" stroke-width="1.5" stroke-linecap="round" />
-                  </svg>
-                  <span class="scallop-badge">02</span>
-                </div>
-                <!-- Cara trasera al girar -->
-                <div class="flip-back">
-                  <span class="interior-icon">🥐</span>
-                  <span class="interior-label">Ver receta</span>
-                </div>
-              </div>
-            </div>
-            <span class="door-caption">Horno Central</span>
-          </button>
-
-          <!-- DÍA 03: Rosetón del Osito Repostero (Centro protagonista) -->
-          <button
-            type="button"
-            class="door-item door-day-3"
-            data-day="3"
-            aria-label="Abrir sorpresa del Día 3"
-          >
-            <span class="opened-tag" aria-hidden="true">Abierto ✓</span>
-            <div class="rose-window-wrap">
-              <div class="rose-window">
-                <div class="window-interior">
-                  <span class="interior-icon">🎁</span>
-                  <span class="interior-label">Sorpresa</span>
-                </div>
-                <!-- Cubierta frontal con ilustración del Osito de Roló -->
-                <div class="rose-cover">
-                  <svg class="bear-svg" viewBox="0 0 110 96" fill="none" aria-hidden="true">
-                    <!-- Orejas -->
-                    <circle cx="34" cy="36" r="9" stroke="#FAF5EE" stroke-width="1.7" />
-                    <circle cx="76" cy="36" r="9" stroke="#FAF5EE" stroke-width="1.7" />
-                    <!-- Gorro navideño -->
-                    <path d="M40 28L55 10L70 28H40Z" fill="#B82025" stroke="#FAF5EE" stroke-width="1.5" stroke-linejoin="round" />
-                    <circle cx="55" cy="9" r="3.5" fill="#FAF5EE" />
-                    <rect x="38" y="26" width="34" height="5" rx="2.5" fill="#FAF5EE" />
-                    <!-- Cabeza -->
-                    <path d="M31 52C31 38 41 30 55 30C69 30 79 38 79 52C79 65 69 73 55 73C41 73 31 65 31 52Z" stroke="#FAF5EE" stroke-width="1.7" />
-                    <!-- Hocico y expresión tierna -->
-                    <ellipse cx="55" cy="56" rx="10" ry="7.5" stroke="#D4A359" stroke-width="1.4" />
-                    <circle cx="45" cy="48" r="2" fill="#FAF5EE" />
-                    <circle cx="65" cy="48" r="2" fill="#FAF5EE" />
-                    <circle cx="55" cy="54" r="2.2" fill="#FAF5EE" />
-                    <path d="M51 59C53 61 57 61 59 59" stroke="#FAF5EE" stroke-width="1.4" stroke-linecap="round" />
-                  </svg>
-                  <!-- Sello de lacre rojo con número 03 -->
-                  <span class="wax-seal">03</span>
-                </div>
-              </div>
-            </div>
-            <span class="door-caption">Rosetón del Osito</span>
-          </button>
-
-          <!-- DÍA 04: Escaparate de Caja de Regalo con Listón -->
-          <button
-            type="button"
-            class="door-item door-day-4"
-            data-day="4"
-            aria-label="Abrir sorpresa del Día 4"
-          >
-            <span class="opened-tag" aria-hidden="true">Abierto ✓</span>
-            <div class="window-frame gift-window">
-              <div class="window-interior">
-                <span class="interior-icon">🎶</span>
-                <span class="interior-label">Abrir enlace</span>
-              </div>
-              <!-- Listones que se deslizan -->
-              <div class="ribbon-cover" aria-hidden="true">
-                <span class="ribbon-v"></span>
-                <span class="ribbon-h"></span>
-                <span class="scallop-badge">04</span>
-              </div>
-            </div>
-            <span class="door-caption">Escaparate Dulce</span>
-          </button>
-
-          <!-- DÍA 05: Puerta Principal de la Panadería (Gran Final) -->
-          <button
-            type="button"
-            class="door-item door-day-5"
-            data-day="5"
-            aria-label="Abrir sorpresa del Día 5"
-          >
-            <span class="opened-tag" aria-hidden="true">Abierto ✓</span>
-            <div class="window-frame main-door-frame">
-              <div class="door-transom" aria-hidden="true">
-                <span>ROLÓ · NAVIDAD</span>
-              </div>
-              <div class="door-body">
-                <div class="window-interior">
-                  <span class="interior-icon">✨</span>
-                  <span class="interior-label">Gran Final</span>
-                </div>
-                <!-- Hojas dobles de la puerta principal -->
-                <div class="main-leaf leaf-left" aria-hidden="true">
-                  <span class="door-panel-line"></span>
-                </div>
-                <div class="main-leaf leaf-right" aria-hidden="true">
-                  <span class="door-panel-line"></span>
-                </div>
-                <!-- Corona navideña central -->
-                <div class="wreath-badge">
-                  <span>05</span>
-                </div>
-              </div>
-            </div>
-            <span class="door-caption">Puerta Principal</span>
-          </button>
-
-        </div>
-
-        <!-- Zócalo arquitectónico inferior -->
-        <div class="facade-base-line" aria-hidden="true"></div>
-      </section>
-
-      <!-- Borde superior de papel rasgado (transición Borgoña -> Crema) -->
-      <div class="torn-edge torn-edge--bottom" aria-hidden="true">
-        <svg viewBox="0 0 480 28" preserveAspectRatio="none">
           <path
-            d="M0,14 L22,8 L48,18 L76,9 L105,19 L134,8 L163,17 L192,10 L221,20 L250,9 L279,18 L308,10 L337,19 L366,8 L395,18 L424,10 L453,17 L480,11 L480,28 L0,28 Z"
-            fill="#FAF5EE"
+            d="M180 23C193 9 215 9 213 21C211 29 192 26 180 23Z"
+            stroke="#F7EFE6"
+            stroke-width="1.5"
+            stroke-linejoin="round"
           />
-        </svg>
-      </div>
+          <path
+            d="M176 24C165 27 151 31 142 38"
+            stroke="#F7EFE6"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M184 24C195 27 209 31 218 38"
+            stroke="#F7EFE6"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
 
-      <!-- =========================================================
-           3. PIE DE TARJETA: PROGRESO Y PERSONALIZACIÓN
-           ========================================================= -->
-      <footer class="card-footer">
-        <div class="progress-wrap" aria-live="polite">
-          <div class="progress-dots" id="progress-dots" aria-hidden="true">
-            <span class="p-dot" data-dot="1"></span>
-            <span class="p-dot" data-dot="2"></span>
-            <span class="p-dot" data-dot="3"></span>
-            <span class="p-dot" data-dot="4"></span>
-            <span class="p-dot" data-dot="5"></span>
+          <!-- Cornisa superior bajo el moño -->
+          <path d="M148 39H212" stroke="#F7EFE6" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M144 44H216" stroke="#F7EFE6" stroke-width="1.5" stroke-linecap="round" />
+
+          <!-- Curvas laterales del hastial estilo Ámsterdam -->
+          <path
+            d="M146 44C140 74 114 96 66 105"
+            stroke="#F7EFE6"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M152 44C146 77 119 101 66 111"
+            stroke="#F7EFE6"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M214 44C220 74 246 96 294 105"
+            stroke="#F7EFE6"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M208 44C214 77 241 101 294 111"
+            stroke="#F7EFE6"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+
+          <!-- Remates laterales con esferas -->
+          <circle cx="52" cy="103" r="7.5" stroke="#F7EFE6" stroke-width="1.5" />
+          <rect x="41" y="111" width="22" height="5" stroke="#F7EFE6" stroke-width="1.4" />
+          <rect x="36" y="116" width="32" height="5" stroke="#F7EFE6" stroke-width="1.4" />
+
+          <circle cx="308" cy="103" r="7.5" stroke="#F7EFE6" stroke-width="1.5" />
+          <rect x="297" y="111" width="22" height="5" stroke="#F7EFE6" stroke-width="1.4" />
+          <rect x="292" y="116" width="32" height="5" stroke="#F7EFE6" stroke-width="1.4" />
+
+          <!-- Óculo circular central -->
+          <circle cx="180" cy="76" r="17" stroke="#F7EFE6" stroke-width="1.5" />
+          <circle cx="180" cy="76" r="12" stroke="#F7EFE6" stroke-width="1.2" />
+
+          <!-- Detalles sutiles de mampostería / ladrillos -->
+          <rect x="122" y="96" width="11" height="5" stroke="#F7EFE6" stroke-width="1.2" />
+          <rect x="128" y="101" width="11" height="5" stroke="#F7EFE6" stroke-width="1.2" />
+          <rect x="223" y="96" width="11" height="5" stroke="#F7EFE6" stroke-width="1.2" />
+          <rect x="229" y="101" width="11" height="5" stroke="#F7EFE6" stroke-width="1.2" />
+
+          <!-- Cornisa principal que une el techo con la fachada -->
+          <rect x="27" y="121" width="306" height="6" stroke="#F7EFE6" stroke-width="1.5" />
+          <line x1="30" y1="127" x2="30" y2="138" stroke="#F7EFE6" stroke-width="1.5" />
+          <line x1="35" y1="127" x2="35" y2="138" stroke="#F7EFE6" stroke-width="1.1" />
+          <line x1="325" y1="127" x2="325" y2="138" stroke="#F7EFE6" stroke-width="1.1" />
+          <line x1="330" y1="127" x2="330" y2="138" stroke="#F7EFE6" stroke-width="1.5" />
+        </svg>
+
+        <!-- 2. CUERPO ARQUITECTÓNICO DE LA CASITA -->
+        <div class="house-body">
+          <!-- NIVEL SUPERIOR: VENTANAS DÍA 1 Y DÍA 2 -->
+          <div class="house-story story-upper">
+            <!-- DÍA 1 -->
+            <button
+              type="button"
+              class="arch-window"
+              data-day="1"
+              aria-label="Ventana del Día 1"
+            >
+              <span class="window-outer">
+                <span class="window-arch-top" aria-hidden="true"></span>
+                <span class="window-cavity">
+                  <span class="cavity-glow" aria-hidden="true"></span>
+                  <span class="cavity-hint">✦</span>
+                  <!-- Hojas abatibles de la ventana -->
+                  <span class="casement casement-left" aria-hidden="true"></span>
+                  <span class="casement casement-right" aria-hidden="true"></span>
+                  <span class="day-number">1</span>
+                </span>
+                <span class="window-sill" aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <!-- DÍA 2 -->
+            <button
+              type="button"
+              class="arch-window"
+              data-day="2"
+              aria-label="Ventana del Día 2"
+            >
+              <span class="window-outer">
+                <span class="window-arch-top" aria-hidden="true"></span>
+                <span class="window-cavity">
+                  <span class="cavity-glow" aria-hidden="true"></span>
+                  <span class="cavity-hint">✦</span>
+                  <span class="casement casement-left" aria-hidden="true"></span>
+                  <span class="casement casement-right" aria-hidden="true"></span>
+                  <span class="day-number">2</span>
+                </span>
+                <span class="window-sill" aria-hidden="true"></span>
+              </span>
+            </button>
           </div>
-          <p id="progress-text" class="progress-text">0 de 5 sorpresas descubiertas</p>
+
+          <!-- Moldura divisoria entre pisos -->
+          <div class="story-cornice" aria-hidden="true"></div>
+
+          <!-- NIVEL MEDIO: VENTANAS DÍA 3 Y DÍA 4 -->
+          <div class="house-story story-middle">
+            <!-- DÍA 3 -->
+            <button
+              type="button"
+              class="arch-window"
+              data-day="3"
+              aria-label="Ventana del Día 3"
+            >
+              <span class="window-outer">
+                <span class="window-arch-top" aria-hidden="true"></span>
+                <span class="window-cavity">
+                  <span class="cavity-glow" aria-hidden="true"></span>
+                  <span class="cavity-hint">✦</span>
+                  <span class="casement casement-left" aria-hidden="true"></span>
+                  <span class="casement casement-right" aria-hidden="true"></span>
+                  <span class="day-number">3</span>
+                </span>
+                <span class="window-sill" aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <!-- DÍA 4 -->
+            <button
+              type="button"
+              class="arch-window"
+              data-day="4"
+              aria-label="Ventana del Día 4"
+            >
+              <span class="window-outer">
+                <span class="window-arch-top" aria-hidden="true"></span>
+                <span class="window-cavity">
+                  <span class="cavity-glow" aria-hidden="true"></span>
+                  <span class="cavity-hint">✦</span>
+                  <span class="casement casement-left" aria-hidden="true"></span>
+                  <span class="casement casement-right" aria-hidden="true"></span>
+                  <span class="day-number">4</span>
+                </span>
+                <span class="window-sill" aria-hidden="true"></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Cornisa principal de planta baja -->
+          <div class="story-cornice story-cornice--wide" aria-hidden="true"></div>
+
+          <!-- PLANTA BAJA: FAROL DECORATIVO + PUERTA PRINCIPAL (DÍA 5) -->
+          <div class="house-story story-ground">
+            <!-- Detalle arquitectónico izquierdo (no interactivo) -->
+            <div class="ground-ornament" aria-hidden="true">
+              <svg class="wall-lantern" viewBox="0 0 64 110" fill="none">
+                <!-- Soporte de hierro forjado -->
+                <path d="M18 32H40L32 42" stroke="#F7EFE6" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M22 32C22 25 30 24 32 32" stroke="#F7EFE6" stroke-width="1.2" />
+                <!-- Farol navideño -->
+                <path d="M25 46H39L42 52H22L25 46Z" stroke="#F7EFE6" stroke-width="1.3" />
+                <path d="M24 52L26 70H38L40 52" stroke="#F7EFE6" stroke-width="1.3" />
+                <path d="M28 70L32 75L36 70" stroke="#F7EFE6" stroke-width="1.3" />
+                <circle cx="32" cy="60" r="2.5" fill="#E5C185" />
+                <!-- Ladrillos sutiles -->
+                <rect x="14" y="88" width="11" height="5" stroke="#F7EFE6" stroke-width="1.1" />
+                <rect x="20" y="93" width="11" height="5" stroke="#F7EFE6" stroke-width="1.1" />
+              </svg>
+            </div>
+
+            <!-- DÍA 5: PUERTA DOBLE PRINCIPAL (GRAN SORPRESA FINAL) -->
+            <button
+              type="button"
+              class="entrance-door"
+              data-day="5"
+              aria-label="Puerta principal del Día 5 · Sorpresa Final"
+            >
+              <span class="door-frame">
+                <!-- Tragaluz superior dividido en 3 paneles -->
+                <span class="door-transom" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+
+                <!-- Cuerpo de la puerta doble -->
+                <span class="door-cavity">
+                  <span class="cavity-glow cavity-glow--final" aria-hidden="true"></span>
+                  <span class="cavity-hint cavity-hint--final">★</span>
+
+                  <!-- Hoja izquierda -->
+                  <span class="door-leaf door-leaf-left" aria-hidden="true">
+                    <span class="door-molding-top"></span>
+                    <span class="door-molding-bottom"></span>
+                  </span>
+
+                  <!-- Hoja derecha -->
+                  <span class="door-leaf door-leaf-right" aria-hidden="true">
+                    <span class="door-molding-top"></span>
+                    <span class="door-molding-bottom"></span>
+                  </span>
+
+                  <!-- Número 5 con corona/emblema distinguible -->
+                  <span class="final-day-emblem">
+                    <span class="day-number day-number--final">5</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          </div>
         </div>
 
-        <p class="brand-motto">«¡El sabor está en la calidad!»</p>
-        <p class="brand-handle">@rolo.bakehouse</p>
+        <!-- 3. ZÓCALO Y ESCALINATA DE ENTRADA (SVG INFERIOR) -->
+        <svg
+          class="house-base"
+          viewBox="0 0 360 36"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <!-- Continuación de muros laterales -->
+          <line x1="30" y1="0" x2="30" y2="26" stroke="#F7EFE6" stroke-width="1.5" />
+          <line x1="35" y1="0" x2="35" y2="20" stroke="#F7EFE6" stroke-width="1.1" />
+          <line x1="325" y1="0" x2="325" y2="20" stroke="#F7EFE6" stroke-width="1.1" />
+          <line x1="330" y1="0" x2="330" y2="26" stroke="#F7EFE6" stroke-width="1.5" />
 
-        <div class="footer-actions">
-          <button type="button" id="btn-open-customizer" class="ghost-btn">
-            Personalizar regalo
-          </button>
-          <span class="dot-sep" aria-hidden="true">·</span>
-          <button type="button" id="btn-reset-calendar" class="ghost-btn">
-            Reiniciar
-          </button>
+          <!-- Zócalo izquierdo -->
+          <rect x="35" y="14" width="136" height="6" stroke="#F7EFE6" stroke-width="1.3" />
+          <rect x="30" y="20" width="141" height="6" stroke="#F7EFE6" stroke-width="1.4" />
+
+          <!-- Escalinata de 3 peldaños bajo la puerta principal (Día 5) -->
+          <rect x="171" y="14" width="144" height="6" stroke="#F7EFE6" stroke-width="1.4" />
+          <rect x="167" y="20" width="152" height="6" stroke="#F7EFE6" stroke-width="1.4" />
+          <rect x="163" y="26" width="160" height="6" stroke="#F7EFE6" stroke-width="1.5" />
+
+          <!-- Base general de la casita -->
+          <rect x="24" y="26" width="139" height="6" stroke="#F7EFE6" stroke-width="1.5" />
+          <line x1="323" y1="26" x2="336" y2="26" stroke="#F7EFE6" stroke-width="1.5" />
+          <line x1="323" y1="32" x2="336" y2="32" stroke="#F7EFE6" stroke-width="1.5" />
+          <line x1="336" y1="26" x2="336" y2="32" stroke="#F7EFE6" stroke-width="1.5" />
+        </svg>
+      </div>
+
+      <!-- Barra discreta de progreso y reinicio -->
+      <footer class="calendar-footer">
+        <div class="progress-indicator" aria-live="polite">
+          <span id="progress-label">0 de 5 días descubiertos</span>
         </div>
+        <button type="button" id="reset-btn" class="reset-link">Reiniciar casita</button>
       </footer>
-    </article>
+    </section>
   </main>
 
-  <!-- =========================================================
-       MODAL 1: TARJETA DE REVELACIÓN DE REGALO (ESTILO RECETARIO)
-       ========================================================= -->
+  <!-- ===============================================================
+       MODAL DE REVELACIÓN DEL REGALO DE CADA DÍA
+       =============================================================== -->
   <div
     id="gift-modal"
-    class="modal-backdrop"
+    class="modal-overlay"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="modal-gift-title"
+    aria-labelledby="modal-title"
     hidden
   >
-    <div class="gift-sheet">
-      <div class="gift-sheet-top">
-        <span id="modal-day-pill" class="modal-day-pill">DÍA 01 · SORPRESA</span>
-        <button type="button" id="btn-close-gift" class="icon-close-btn" aria-label="Cerrar regalo">
-          ✕
-        </button>
-      </div>
+    <div class="gift-card">
+      <div class="gift-card-inner">
+        <header class="gift-card-header">
+          <span id="modal-day-badge" class="day-badge">DÍA 01</span>
+          <button
+            type="button"
+            id="modal-close-btn"
+            class="close-modal-btn"
+            aria-label="Cerrar ventana de regalo"
+          >
+            ✕
+          </button>
+        </header>
 
-      <div class="gift-sheet-body">
-        <div id="modal-visual-header" class="modal-visual-header"></div>
-        <h2 id="modal-gift-title" class="modal-gift-title">Título del regalo</h2>
-        <p id="modal-gift-description" class="modal-gift-description">
-          Descripción de la sorpresa.
-        </p>
+        <div class="gift-card-content">
+          <div id="modal-ornament" class="modal-ornament" aria-hidden="true">✦</div>
+          <h2 id="modal-title" class="modal-title">Título del regalo</h2>
+          <p id="modal-message" class="modal-message">Mensaje del día.</p>
 
-        <!-- Contenedor dinámico según el tipo de regalo (cupón, imagen, video, enlace, sorpresa) -->
-        <div id="modal-dynamic-slot" class="modal-dynamic-slot"></div>
-      </div>
+          <!-- Espacio dinámico para cupón, imagen o enlace -->
+          <div id="modal-extra" class="modal-extra"></div>
+        </div>
 
-      <div class="gift-sheet-footer">
-        <button type="button" id="btn-back-facade" class="primary-btn">
-          ← Regresar a la casita
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 2: PERSONALIZADOR PARA CLIENTES (PARA / DE + LINK)
-       ========================================================= -->
-  <div
-    id="customizer-modal"
-    class="modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="customizer-title"
-    hidden
-  >
-    <div class="gift-sheet customizer-sheet">
-      <div class="gift-sheet-top">
-        <span class="modal-day-pill">PRODUCTO DIGITAL PERSONALIZABLE</span>
-        <button type="button" id="btn-close-customizer" class="icon-close-btn" aria-label="Cerrar personalizador">
-          ✕
-        </button>
-      </div>
-
-      <div class="gift-sheet-body">
-        <h2 id="customizer-title" class="modal-gift-title">Personaliza esta dedicatoria</h2>
-        <p class="modal-gift-description">
-          Escribe el nombre de quien recibe este calendario y el tuyo. Generaremos un enlace único listo para compartir por WhatsApp.
-        </p>
-
-        <form id="customizer-form" class="customizer-form">
-          <label class="field-label">
-            <span>Para (Destinatario):</span>
-            <input type="text" id="input-to" maxlength="32" placeholder="Ej. Mariana" />
-          </label>
-          <label class="field-label">
-            <span>De (Remitente):</span>
-            <input type="text" id="input-from" maxlength="32" placeholder="Ej. Sofía" />
-          </label>
-          <button type="submit" class="primary-btn">Aplicar y copiar enlace de regalo</button>
-        </form>
-        <p id="customizer-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+        <footer class="gift-card-footer">
+          <button type="button" id="modal-back-btn" class="back-house-btn">
+            Volver a la casita
+          </button>
+        </footer>
       </div>
     </div>
   </div>
