@@ -7,33 +7,33 @@ const ADVENT_DATA = {
       headerText: 'Día 1 | Sorpresa dulce',
       mascotUrl: 'public/mascota1.png',
       type: 'message',
-      title: 'Caja de 2 piezas de nuditos de Nutella',
+      title: 'Pastelito de zanahoria',
       description:
-        'Comienza nuestra cuenta regresiva de cinco días con dos nuditos recién horneados, suaves y rellenos de cremosa Nutella.'
+        'Comienza nuestra cuenta regresiva de cinco días con un pastelito esponjoso de zanahoria con especias cálidas y nuestro cremoso betún de la casa.'
     },
     2: {
       headerText: 'Día 2 | Antojo de cacao',
       mascotUrl: 'public/mascota2.png',
       type: 'message',
-      title: 'Caja de 4 brownies',
+      title: '2 piezas de brownies',
       description:
-        'Cuatro brownies intensos de chocolate con centro húmedo y cubierta ligeramente crujiente, recién salidos del horno.'
+        'Dos brownies intensos de chocolate con centro húmedo y cubierta ligeramente crujiente, recién salidos del horno.'
     },
     3: {
       headerText: 'Día 3 | Clásico artesanal',
       mascotUrl: 'public/mascota3.png',
       type: 'message',
-      title: 'Caja de 10 alfajores',
+      title: 'Bolsita de alfajores',
       description:
-        'Diez alfajores suaves que se deshacen en cada bocado, rellenos con generoso dulce de leche y un toque de azúcar glass.'
+        'Alfajores suaves que se deshacen en cada bocado, rellenos con generoso dulce de leche y un toque sutil de azúcar glass.'
     },
     4: {
       headerText: 'Día 4 | Favorito de temporada',
       mascotUrl: 'public/mascota4.png',
       type: 'message',
-      title: 'Caja de 2 piezas de pastel de zanahoria',
+      title: '2 nuditos de Nutella',
       description:
-        'Dos rebanadas esponjosas de pastel de zanahoria con especias cálidas y nuestro cremoso betún de la casa.'
+        'Dos nuditos recién horneados, suaves, esponjosos y rellenos de cremosa Nutella para consentirte antes del gran cierre.'
     },
     5: {
       headerText: 'Día 5 | Sorpresa final',
