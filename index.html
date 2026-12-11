@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendario de Adviento · Roló | Roles de canela</title>
+  <title>Calendario de Adviento · Roló Sweet Shoppe</title>
 
   <!-- Tipografías: Fredoka (principal) y Space Mono (detalles y etiquetas) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -82,11 +82,12 @@
         ></button>
       </div>
 
-      <!-- Pie con progreso, reinicio y créditos -->
+      <!-- Pie con progreso, cuenta regresiva, vigencia y créditos -->
       <footer class="calendar-footer">
-        <div class="footer-controls">
+        <div class="footer-status-group">
           <span id="progress-status" class="progress-status">0 / 5 descubiertos</span>
-          <button type="button" id="reset-calendar" class="reset-outline-btn">Reiniciar</button>
+          <p id="next-slot-countdown" class="next-slot-countdown" aria-live="polite" hidden></p>
+          <p class="calendar-validity">Válido hasta el 20 de enero de 2027</p>
         </div>
         <p class="studio-credits">Hecho por @studio222.oficial</p>
       </footer>
@@ -106,7 +107,7 @@
   >
     <div class="gift-modal-card">
       <header class="gift-modal-top">
-        <span id="modal-kicker" class="gift-modal-kicker">Día 1 | Bienvenida dulce</span>
+        <span id="modal-kicker" class="gift-modal-kicker">Día 1 | Sorpresa dulce</span>
         <button
           type="button"
           id="modal-close"
@@ -119,8 +120,9 @@
 
       <div class="gift-modal-body">
         <img
-          src="public/espiral.png"
-          alt="Espiral Roló"
+          id="modal-mascot"
+          src="public/mascota1.png"
+          alt="Mascota navideña Roló"
           class="gift-modal-spiral"
         />
 

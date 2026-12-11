@@ -1,7 +1,3 @@
-/* ==========================================================================
-   SISTEMA VISUAL · ROLÓ SWEET SHOPPE (IMAGEN BASE + HOTSPOTS TRANSPARENTES)
-   Tipografía principal: Fredoka | Detalles y etiquetas: Space Mono
-   ========================================================================== */
 :root {
   --pine-bg: #1B3B2B;
   --pine-deep: #132A1E;
@@ -201,7 +197,7 @@ body {
 }
 
 /* ==========================================================================
-   PIE DE PÁGINA: PROGRESO, REINICIAR Y CRÉDITOS
+   PIE DE PÁGINA: PROGRESO, CUENTA REGRESIVA, VIGENCIA Y CRÉDITOS
    ========================================================================== */
 .calendar-footer {
   margin-top: 20px;
@@ -209,34 +205,49 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 14px;
+  text-align: center;
 }
 
-.footer-controls {
+.footer-status-group {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: rgba(246, 228, 190, 0.85);
+  gap: 8px;
 }
 
-.reset-outline-btn {
-  appearance: none;
-  background: transparent;
-  border: 1.2px solid rgba(246, 228, 190, 0.85);
-  border-radius: 6px;
-  padding: 5px 12px;
+.progress-status {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
+  color: rgba(246, 228, 190, 0.92);
+}
+
+.next-slot-countdown {
+  margin: 0;
+  padding: 5px 14px;
+  border: 1px solid rgba(217, 185, 126, 0.45);
+  border-radius: 999px;
+  background-color: rgba(19, 42, 30, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ivory);
+  letter-spacing: 0.02em;
+}
+
+.next-slot-countdown[hidden] {
+  display: none;
+}
+
+.next-slot-countdown.is-ready {
+  border-color: var(--custard-cream);
   color: var(--custard-cream);
-  cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.reset-outline-btn:hover {
-  background-color: var(--custard-cream);
-  color: var(--pine-green);
+.calendar-validity {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gold-trim);
+  opacity: 0.88;
 }
 
 .studio-credits {
@@ -343,10 +354,11 @@ body {
 }
 
 .gift-modal-spiral {
-  width: 42px;
-  height: 42px;
+  width: 88px;
+  height: auto;
+  max-height: 96px;
   object-fit: contain;
-  margin-bottom: 30px;
+  margin-bottom: 22px;
 }
 
 .gift-modal-title {
